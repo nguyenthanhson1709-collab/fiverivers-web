@@ -436,6 +436,7 @@ footer .sign { font-family: var(--f-hand); font-size: 1.7rem; color: var(--on-he
 .facts a, .contact dd a { text-decoration: none; }
 .facts a:hover, .contact dd a:hover { text-decoration: underline; text-decoration-color: var(--chili); }
 .reserve-booking:empty { display: none; }
+.anchor-alias { position: absolute; top: 0; }
 .reserve-embed > .reserve-alt { font-size: .92rem; text-align: center; color: var(--on-herb-soft); }
 
 </style>
@@ -505,7 +506,7 @@ footer .sign { font-family: var(--f-hand); font-size: 1.7rem; color: var(--on-he
 </section>
 
 <!-- INTRO -->
-<section class="band intro" id="kueche">
+<section class="band intro" id="kueche"><span id="location" class="anchor-alias"></span>
   <div class="wrap">
     <figure class="intro-dish intro-photo"><img src="assets/img/gia-dinh-zusammen-essen/gia-dinh-zusammen-essen-d-1200.jpg" alt="Gemeinsam essen: Ente, Reis und Salat zum Teilen" width="1200" height="800" loading="lazy"></figure>
     <div class="copy">
@@ -620,7 +621,7 @@ footer .sign { font-family: var(--f-hand); font-size: 1.7rem; color: var(--on-he
 </section>
 
 <!-- ORDER / CATERING -->
-<section class="band delivery" id="bestellen">
+<section class="band delivery" id="bestellen"><span id="catering" class="anchor-alias"></span>
   <div class="wrap">
     <div>
       <span class="eyebrow">Hunger zu Hause oder im Büro?</span>
@@ -654,7 +655,7 @@ footer .sign { font-family: var(--f-hand); font-size: 1.7rem; color: var(--on-he
         <a class="btn btn-ghost" href="https://www.tripadvisor.com/Restaurant_Review-g187323-d23232134-Reviews-Five_Rivers-Berlin.html" target="_blank" rel="noopener">Bewertungen lesen</a>
       </div>
     </div>
-    <div class="reserve-embed" id="reservieren">
+    <div class="reserve-embed" id="reservieren"><span id="reservieren-formular" class="anchor-alias"></span>
       <div class="reserve-booking" data-fiverivers-booking></div>
       <div class="reserve-card" id="reserveCard">
         <span class="eyebrow">Online reservieren</span>
