@@ -1,0 +1,990 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Five Rivers Restaurant Berlin-Mitte</title>
+<meta name="description" content="Five Rivers in Berlin-Mitte: moderne vietnamesische Küche und japanisches Sushi, Albrechtstraße 11 nahe Friedrichstraße. Täglich 11:00 bis 23:00 Uhr.">
+<meta name="theme-color" content="#172017">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Five Rivers Restaurant">
+<meta property="og:title" content="Five Rivers Restaurant Berlin-Mitte">
+<meta property="og:description" content="Fünf Geschwister. Zwei Küchen. Ein Tisch. Vietnamesische Küche &amp; Sushi in Berlin-Mitte.">
+<meta property="og:url" content="https://five-rivers.de/">
+<meta property="og:image" content="https://five-rivers.de/assets/img/khong-gian-gastraum-tag/khong-gian-gastraum-tag-d-1920.jpg">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="img/logo-five-rivers.png">
+<link rel="apple-touch-icon" href="img/logo-five-rivers.png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Restaurant", "name": "Five Rivers", "servesCuisine": ["Vietnamese", "Japanese", "Sushi"], "telephone": "+49 30 42141971", "email": "info@five-rivers.de", "url": "https://five-rivers.de/", "address": {"@type": "PostalAddress", "streetAddress": "Albrechtstraße 11", "postalCode": "10117", "addressLocality": "Berlin", "addressCountry": "DE"}, "openingHours": "Mo-Su 11:00-23:00", "acceptsReservations": "True"}</script>
+<style>
+/* Layout: illustrated family-kitchen storytelling. Full-width colour bands, each one a "chapter"
+   of a day in Berlin-Mitte, with hand-drawn bowls, herbs and steam as the recurring motif. */
+/* Five Rivers palette: deep green ground and bands (five-rivers.de), orange from the Five Rivers logo. */
+:root {
+  --herb: #172017;        /* espresso brown, main brand band */
+  --herb-deep: #0C120C;
+  --lemongrass: #F5CF4F;  /* warm yellow, stickers */
+  --chili: #F19420;       /* Vietbowl orange, buttons and highlights */
+  --accent-text: #F19420; /* orange text on dark */
+  --rice: #101710;        /* page ground, dark */
+  --broth: #1D291D;       /* raised surface */
+  --ink: #EEF2EA;
+  --ink-soft: #A3B09F;
+  --line: #2C3A2C;
+  --on-herb: #EEF2EA;
+  --on-herb-soft: #C2CDBD;
+  color-scheme: dark;
+
+  --f-display: "Bagel Fat One", "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif;
+  --f-body: "Figtree", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --f-hand: "Caveat", "Comic Sans MS", cursive;
+
+  --gutter-l: max(16px, env(safe-area-inset-left, 0px));
+  --gutter-r: max(16px, env(safe-area-inset-right, 0px));
+  --radius: 22px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --herb: #172017; --herb-deep: #0C120C; --rice: #101710; --broth: #1D291D; --accent-text: #F19420;
+    --ink: #EEF2EA; --ink-soft: #A3B09F; --line: #2C3A2C; --on-herb: #EEF2EA; --on-herb-soft: #C2CDBD;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --herb: #172017; --herb-deep: #0C120C; --rice: #101710; --broth: #1D291D; --accent-text: #F19420;
+  --ink: #EEF2EA; --ink-soft: #A3B09F; --line: #2C3A2C; --on-herb: #EEF2EA; --on-herb-soft: #C2CDBD;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+body { margin: 0; background: var(--rice); color: var(--ink); font-family: var(--f-body); font-size: 17px; line-height: 1.6; }
+img, svg { max-width: 100%; }
+a { color: inherit; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--lemongrass); outline-offset: 3px; }
+
+.wrap { max-width: 1180px; margin: 0 auto; padding-left: var(--gutter-l); padding-right: var(--gutter-r); }
+.band { padding-block: clamp(32px, 4.5vw, 60px); position: relative; overflow: hidden; }
+.flow > .band ~ .band { padding-top: clamp(12px, 2vw, 24px); }
+
+h1, h2, h3 { font-family: var(--f-display); font-weight: 400; line-height: 1.05; margin: 0; text-wrap: balance; letter-spacing: .005em; }
+h1 { font-size: clamp(2.6rem, 6.4vw, 5.2rem); }
+h2 { font-size: clamp(2rem, 4.4vw, 3.4rem); }
+h3 { font-size: 1.45rem; }
+p { margin: 0; max-width: 62ch; }
+.eyebrow { font-family: var(--f-hand); font-size: 1.7rem; color: var(--accent-text); line-height: 1; display: block; margin-bottom: 10px; }
+.lead { font-size: 1.15rem; color: var(--ink-soft); }
+.lead strong { color: var(--ink); font-weight: 700; }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 26px; border-radius: 999px; font-weight: 800; font-size: .95rem; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; border: 2.5px solid var(--ink); cursor: pointer; transition: transform .15s ease, box-shadow .15s ease; font-family: var(--f-body); }
+.btn:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--ink); }
+.btn-chili { background: var(--chili); color: #1A1205; }
+.btn-ghost { background: transparent; color: var(--ink); }
+.btn-sun { background: var(--lemongrass); color: #14200F; border-color: #14200F; }
+.on-herb .btn-ghost { color: var(--on-herb); border-color: var(--on-herb); }
+.on-herb .btn:hover { box-shadow: 4px 4px 0 var(--chili); }
+.btn-row { display: flex; flex-wrap: wrap; gap: 14px; }
+
+/* Header */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: var(--herb); }
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; background: var(--herb); color: var(--on-herb); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding-block: 6px; }
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.logo img { height: 80px; width: auto; display: block; }
+@media (max-width: 520px) { .logo img { height: 60px; } }
+.logo b { font-family: var(--f-display); font-weight: 400; font-size: 1.7rem; letter-spacing: .02em; color: var(--chili); }
+.logo span { font-family: var(--f-hand); font-size: 1.35rem; color: var(--on-herb); }
+.nav { display: flex; gap: 22px; align-items: center; }
+.nav a { text-decoration: none; font-weight: 700; font-size: .92rem; letter-spacing: .06em; text-transform: uppercase; opacity: .92; }
+.nav a:hover { opacity: 1; text-decoration: underline; text-decoration-color: var(--chili); text-underline-offset: 6px; text-decoration-thickness: 3px; }
+.nav .btn { padding: 10px 18px; font-size: .82rem; border-color: var(--chili); }
+.menu-toggle { display: none; background: none; border: 2px solid var(--on-herb); color: var(--on-herb); border-radius: 999px; padding: 8px 16px; font: 700 .85rem var(--f-body); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+@media (max-width: 900px) {
+  .menu-toggle { display: inline-block; }
+  .nav { position: absolute; top: 100%; left: 0; right: 0; background: var(--herb-deep); flex-direction: column; align-items: flex-start; gap: 4px; padding: 14px var(--gutter-r) 22px var(--gutter-l); }
+  .nav a { padding: 8px 0; font-size: 1rem; }
+  .nav .btn { margin-top: 10px; }
+  .top:not(.open) .nav { display: none; }
+}
+
+/* language flags */
+.top-actions { display: contents; }
+@media (min-width: 901px) { .lang-slot { order: 5; } }
+@media (min-width: 901px) { .nav { margin-left: auto; } }
+.logo span { white-space: nowrap; }
+@media (max-width: 420px) { .logo span { font-size: 1.15rem; } }
+.lang { display: flex; gap: 8px; align-items: center; position: relative; }
+.lang button { all: unset; box-sizing: border-box; width: 30px; height: 30px; border-radius: 50%; overflow: hidden; cursor: pointer; border: 2px solid rgba(238,242,234,.25); opacity: .6; transition: opacity .2s, border-color .2s, transform .2s; display: block; }
+.lang button svg { display: block; width: 100%; height: 100%; }
+.lang button:hover { opacity: 1; transform: scale(1.08); }
+.lang button[aria-pressed="true"] { opacity: 1; border-color: var(--chili); }
+.lang button:focus-visible { outline: 2px solid var(--chili); outline-offset: 2px; }
+@media (max-width: 900px) {
+  .top-actions { display: flex; align-items: center; gap: 10px; }
+  .menu-toggle { padding: 8px 12px; }
+  .lang { gap: 0; }
+  .lang button:not([aria-pressed="true"]) { display: none; }
+  .lang.open { flex-direction: column; gap: 8px; }
+  .lang.open button { display: block; }
+  .lang.open { position: absolute; top: 50%; transform: translateY(-15px); z-index: 60; background: var(--herb-deep); padding: 0 0 8px; border-radius: 999px; }
+  .lang-slot { width: 30px; height: 30px; position: relative; }
+}
+@media (max-width: 370px) { .logo span { font-size: 1.1rem; } }
+
+/* Hero */
+.hero { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; min-height: max(520px, calc(100svh - 92px - env(safe-area-inset-top, 0px))); background: var(--herb); color: var(--on-herb); padding-block: 40px clamp(90px, 10vw, 130px); }
+.hero > .wrap { width: 100%; }
+@media (max-width: 860px) { .hero { min-height: 500px; padding-block: 32px 84px; } }
+.hero-bg { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+.hero-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 64% 40%; display: block; }
+.hero-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(14,21,14,.82) 0%, rgba(14,21,14,.55) 45%, rgba(14,21,14,.08) 75%, rgba(14,21,14,.2) 100%); }
+@media (max-width: 860px) { .hero-bg img { object-position: 64% 50%; } .hero-bg::after { background: linear-gradient(180deg, rgba(14,21,14,.35) 0%, rgba(14,21,14,.7) 45%, rgba(14,21,14,.8) 100%); } }
+.hero-kicker { display: block; font-weight: 800; font-size: 1.1rem; letter-spacing: .28em; text-transform: uppercase; color: var(--chili); margin-bottom: 10px; }
+.hero h1.hero-title { font-family: "Outfit", "Segoe UI", system-ui, sans-serif; font-weight: 600; text-transform: uppercase; font-size: clamp(1.7rem, 4.4vw, 3.4rem); line-height: 1.15; letter-spacing: .28em; color: #EEF2EA; }
+.hero .hero-sub { margin-top: 18px; font-weight: 600; font-size: 1.05rem; color: var(--on-herb-soft); }
+/* Headline entrance: letters drift in from wide spacing and settle, line by line */
+.hero-kicker, .hero-title .ln, .hero .hero-sub { animation: rise .9s cubic-bezier(.2,.7,.2,1) both; }
+.hero-title .ln { display: inline-block; animation-name: settle; animation-duration: 1.4s; }
+.hero-kicker { animation-delay: .1s; }
+.hero-title .ln:nth-of-type(1) { animation: settle 1.4s cubic-bezier(.2,.7,.2,1) .25s both, jiggle 2.6s ease-in-out 1.8s infinite; }
+.hero-title .ln:nth-of-type(2) { animation: settle 1.4s cubic-bezier(.2,.7,.2,1) .5s both, jiggle 2.6s ease-in-out 2.1s infinite; }
+@keyframes jiggle { 0%, 100% { transform: translate(0, 0) rotate(0); } 20% { transform: translate(-1.5px, .5px) rotate(-.5deg); } 40% { transform: translate(1.5px, -.5px) rotate(.5deg); } 60% { transform: translate(-1px, .5px) rotate(-.3deg); } 80% { transform: translate(1px, 0) rotate(.3deg); } }
+.hero .hero-sub { animation-delay: 1.1s; }
+@keyframes settle { from { opacity: 0; letter-spacing: .7em; filter: blur(8px); transform: translateY(12px); } to { opacity: 1; letter-spacing: .28em; filter: blur(0); transform: none; } }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
+.hero h1 { color: var(--on-herb); }
+.hero h1 em { font-style: normal; color: var(--chili); }
+@media (max-width: 600px) { .hero h1.hero-title { font-size: clamp(2.1rem, 10vw, 2.6rem); letter-spacing: .2em; } .hero-kicker { font-size: 1.05rem; } .hero .hero-sub { font-size: 1.1rem; } }
+.hero p { color: var(--on-herb-soft); font-size: 1.15rem; margin-block: 22px 0; }
+.hero .eyebrow { color: var(--chili); }
+.hero-art { position: relative; min-width: 0; }
+.hero-art svg { display: block; width: 100%; height: auto; }
+.sticker { position: absolute; background: var(--lemongrass); color: #14200F; border: 2.5px solid #14200F; border-radius: 999px; padding: 10px 18px; font-weight: 800; font-size: .85rem; letter-spacing: .05em; text-transform: uppercase; box-shadow: 4px 4px 0 #14200F; white-space: nowrap; }
+.sticker.s1 { top: 4%; right: 2%; transform: rotate(6deg); }
+.sticker.s2 { bottom: 8%; left: 0; transform: rotate(-5deg); background: #FAF6F2; }
+.steam path { animation: steam 3.4s ease-in-out infinite; transform-origin: center bottom; }
+.steam path:nth-child(2) { animation-delay: .6s; }
+.steam path:nth-child(3) { animation-delay: 1.2s; }
+@keyframes steam { 0%,100% { transform: translateY(0); opacity: .9; } 50% { transform: translateY(-10px); opacity: .45; } }
+.wave { position: absolute; left: 0; right: 0; bottom: -1px; height: 48px; width: 100%; display: block; }
+@media (max-width: 860px) {
+  .hero .wrap { grid-template-columns: 1fr; }
+  .hero-art { max-width: 460px; margin: 0 auto; width: 100%; }
+}
+
+/* Facts ribbon */
+.facts { background: transparent; }
+.facts .wrap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding-block: 34px 8px; }
+.fact { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.fact small { font-weight: 800; letter-spacing: .12em; text-transform: uppercase; font-size: .72rem; color: var(--accent-text); }
+.fact strong { font-size: 1.05rem; }
+@media (max-width: 760px) { .facts .wrap { grid-template-columns: 1fr 1fr; } .facts .fact:last-child { grid-column: 1 / -1; } }
+
+/* Intro / story */
+.intro .wrap { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
+.intro-dish { margin: 0; position: relative; min-width: 0; }
+.intro-dish::before { content: ""; position: absolute; inset: 8% 6%; border-radius: 50%; background: radial-gradient(circle, rgba(241,148,32,.28), transparent 68%); filter: blur(30px); z-index: 0; }
+.intro-photo::before { display: none; }
+.intro-photo { margin-inline: -4%; }
+.intro-photo img { border-radius: 0; filter: none; box-shadow: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 82%, transparent 100%), linear-gradient(180deg, transparent 0%, #000 20%, #000 78%, transparent 100%);
+  -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 82%, transparent 100%), linear-gradient(180deg, transparent 0%, #000 20%, #000 78%, transparent 100%); mask-composite: intersect; }
+@media (max-width: 860px) { .intro-photo { margin-inline: -16px; } }
+.intro-dish img { position: relative; z-index: 1; width: 100%; height: auto; display: block; filter: drop-shadow(0 24px 40px rgba(0,0,0,.55)); }
+.intro .copy { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.intro .note { font-family: var(--f-hand); font-size: 1.6rem; color: var(--accent-text); line-height: 1.2; }
+:root[data-theme="dark"] .intro .note { color: var(--lemongrass); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .intro .note { color: var(--lemongrass); } }
+@media (max-width: 860px) { .intro .wrap { grid-template-columns: 1fr; } }
+
+/* Two kitchens */
+.kitchens { background: transparent; }
+.kitchens .head { display: flex; flex-direction: column; gap: 12px; margin-bottom: 40px; }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+.k-card { background: var(--rice); border: 2px solid var(--line); border-radius: var(--radius); padding: 30px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.k-card svg { width: 140px; height: auto; }
+.k-card ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+.k-card li { border: 1.5px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: .88rem; font-weight: 600; }
+.k-card .tag { align-self: flex-start; background: var(--lemongrass); color: #14200F; font-weight: 800; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; padding: 4px 10px; border-radius: 6px; }
+.k-card li:has(.chip-btn) { border: 0; padding: 0; }
+.chip-btn { font: 700 .88rem var(--f-body); color: var(--chili); background: transparent; border: 1.5px solid var(--chili); border-radius: 999px; padding: 4px 12px 4px 10px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: background .15s ease, color .15s ease; }
+.chip-btn::before { content: "+"; font-weight: 800; transition: transform .2s ease; }
+.chip-btn:hover { background: rgba(241,148,32,.12); }
+.chip-btn[aria-expanded="true"] { background: var(--chili); color: #1A1205; }
+.chip-btn[aria-expanded="true"]::before { transform: rotate(45deg); }
+.dish-photo { margin: 6px 0 0; display: flex; flex-direction: column; align-items: center; gap: 10px; animation: dish-in .45s cubic-bezier(.2,.7,.2,1) both; }
+.dish-photo img { width: min(100%, 340px); height: auto; filter: drop-shadow(0 18px 30px rgba(0,0,0,.5)); }
+.dish-photo.wide img { width: min(100%, 480px); }
+.dish-photo figcaption { font-size: .88rem; color: var(--ink-soft); text-align: center; }
+@keyframes dish-in { from { opacity: 0; transform: translateY(10px) scale(.94); } to { opacity: 1; transform: none; } }
+@media (max-width: 760px) { .duo { grid-template-columns: 1fr; } }
+
+/* Menu */
+.menu .head { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; margin-bottom: 34px; }
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 26px; }
+.tab { background: transparent; border: 2px solid var(--ink); color: var(--ink); border-radius: 999px; padding: 8px 18px; font: 700 .9rem var(--f-body); cursor: pointer; }
+.tab[aria-selected="true"] { background: var(--ink); color: var(--rice); }
+.menu-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; }
+.dish { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: baseline; padding: 16px 0; border-bottom: 2px dotted var(--line); min-width: 0; }
+.dish .no { font-family: var(--f-hand); font-size: 1.35rem; color: var(--accent-text); min-width: 2.6ch; }
+.dish h3 { font-family: var(--f-body); font-weight: 800; font-size: 1.08rem; }
+.dish p { color: var(--ink-soft); font-size: .93rem; }
+.dish .price { font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.menu-foot { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 30px; }
+.menu-foot p { color: var(--ink-soft); font-size: .9rem; }
+@media (max-width: 760px) { .menu-list { grid-template-columns: 1fr; } }
+
+/* A day in Berlin-Mitte */
+.day { background: transparent; color: var(--on-herb); }
+.day h2 { color: var(--on-herb); }
+.day .eyebrow { color: var(--chili); }
+.timeline { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 40px; }
+.slot { border: 2px solid rgba(238,242,234,.25); border-radius: var(--radius); padding: 26px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.slot time { font-family: var(--f-display); font-size: 2.2rem; color: var(--chili); line-height: 1; font-variant-numeric: tabular-nums; }
+.slot h3 { font-family: var(--f-body); font-weight: 800; font-size: 1.15rem; }
+.slot-photo { background: linear-gradient(180deg, rgba(10,16,10,.62), rgba(10,16,10,.78)), url("assets/img/khong-gian-teppan-flamme/khong-gian-teppan-flamme-d-1280.jpg") center 40% / cover no-repeat; }
+.slot-photo p { color: #DCE5D8; }
+.slot-mittag { background-image: linear-gradient(180deg, rgba(10,16,10,.64), rgba(10,16,10,.82)), url("assets/img/mittagstisch-beef-nudeln/mittagstisch-beef-nudeln-d-1200.jpg"); background-position: center 50%; }
+.slot-abend { background-image: linear-gradient(180deg, rgba(10,16,10,.62), rgba(10,16,10,.8)), url("assets/img/khong-gian-anstossen/khong-gian-anstossen-d-1280.jpg"); background-position: center 45%; }
+.slot p { color: var(--on-herb-soft); font-size: .98rem; }
+@media (max-width: 860px) { .timeline { grid-template-columns: 1fr; } }
+
+/* Gallery */
+.gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 200px; grid-auto-flow: dense; gap: 14px; margin-top: 34px; }
+.ph { border-radius: 18px; background: var(--broth); border: 2px dashed var(--line); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; padding: 14px; color: var(--ink-soft); font-size: .88rem; min-width: 0; }
+.ph b { font-family: var(--f-hand); font-size: 1.4rem; color: var(--accent-text); font-weight: 600; }
+.gallery-grid { grid-auto-rows: 220px; }
+.shot { margin: 0; border-radius: 18px; overflow: hidden; background: var(--broth); box-shadow: 0 14px 34px rgba(0,0,0,.35); }
+.shot img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.shot:hover img { transform: scale(1.05); }
+.shot.tall { grid-row: span 2; }
+.shot.wide { grid-column: span 2; }
+.shot.big { grid-column: span 2; grid-row: span 2; }
+@media (max-width: 760px) { .gallery-grid { grid-auto-rows: 160px; } .shot.wide { grid-column: span 2; } }
+.ph.tall { grid-row: span 2; }
+.ph.wide { grid-column: span 2; }
+@media (max-width: 760px) { .gallery-grid { grid-template-columns: 1fr 1fr; grid-auto-rows: 150px; } }
+
+/* Catering */
+.catering { background: transparent; }
+.catering .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 64px); align-items: center; }
+.catering .copy { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.occasions { display: flex; flex-wrap: wrap; gap: 10px; padding: 0; margin: 0; list-style: none; }
+.occasions li { background: var(--rice); border: 2px solid var(--ink); border-radius: 999px; padding: 6px 16px; font-weight: 700; }
+.big-num { font-family: var(--f-display); font-size: clamp(4rem, 10vw, 7rem); color: var(--chili); line-height: .9; }
+@media (max-width: 860px) { .catering .wrap { grid-template-columns: 1fr; } }
+
+/* Delivery */
+.delivery .wrap { display: flex; flex-direction: column; gap: 26px; }
+.partners { display: grid; grid-template-columns: repeat(2, minmax(0, 340px)); justify-content: start; gap: 16px; }
+.partner { border: 2px solid var(--line); border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 4px; text-decoration: none; transition: transform .15s ease, box-shadow .15s ease; min-width: 0; }
+.partner:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--ink); }
+.partner strong { font-size: 1.15rem; }
+.partner span { color: var(--ink-soft); font-size: .9rem; }
+@media (max-width: 860px) { .partners { grid-template-columns: 1fr 1fr; justify-content: stretch; } }
+
+/* Contact */
+.contact { background: transparent; color: var(--on-herb); }
+.contact h2 { color: var(--on-herb); }
+.contact .eyebrow { color: var(--chili); }
+.contact .wrap { display: grid; grid-template-columns: .7fr 1.3fr; gap: clamp(28px, 5vw, 64px); }
+.info { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+.info dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 10px 20px; }
+.info dt { font-weight: 800; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--chili); padding-top: 4px; }
+.info dd { margin: 0; color: var(--on-herb-soft); }
+form { background: rgba(238,242,234,.05); border: 1.5px solid var(--line); color: var(--ink); border-radius: var(--radius); padding: clamp(22px, 4vw, 34px); display: grid; grid-template-columns: 1fr 1fr; gap: 16px; min-width: 0; }
+form h3 { grid-column: 1 / -1; }
+.reserve-embed { min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.reserve-embed > iframe { width: 100%; height: 1240px; border: 1.5px solid var(--line); border-radius: var(--radius); background: var(--herb-deep); display: block; }
+.reserve-embed > iframe + .reserve-alt { text-align: center; }
+.reserve-embed .reserve-alt a { color: var(--chili); }
+.contact .info { position: sticky; top: 110px; align-self: start; }
+@media (max-width: 900px) { .contact .info { position: static; } .reserve-embed > iframe { height: 1400px; } }
+.reserve-card { background: rgba(238,242,234,.05); border: 1.5px solid var(--line); color: var(--ink); border-radius: var(--radius); padding: clamp(26px, 4vw, 44px); display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 16px; min-width: 0; }
+.reserve-card h3 { margin: 0; font-size: clamp(1.5rem, 3vw, 2rem); }
+.reserve-card p { margin: 0; color: var(--on-herb-soft); }
+.reserve-card .btn { margin-top: 6px; }
+.reserve-card .reserve-alt { font-size: .92rem; }
+.reserve-card .reserve-alt a { color: var(--chili); }
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.field.full { grid-column: 1 / -1; }
+label { font-weight: 700; font-size: .85rem; }
+input, select, textarea { font: inherit; font-size: 1rem; padding: 12px 14px; border-radius: 12px; border: 2px solid var(--line); background: var(--rice); color: var(--ink); width: 100%; }
+textarea { min-height: 96px; resize: vertical; }
+.form-msg { grid-column: 1 / -1; font-weight: 700; color: var(--accent-text); }
+:root[data-theme="dark"] .form-msg { color: var(--lemongrass); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .form-msg { color: var(--lemongrass); } }
+form .btn { grid-column: 1 / -1; justify-self: start; }
+@media (max-width: 860px) { .contact .wrap { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { form { grid-template-columns: 1fr; } }
+
+/* One continuous dark ground from under the photo down to the footer */
+.flow { background:
+  radial-gradient(ellipse 70% 30% at 85% 38%, rgba(241,148,32,.10), transparent 70%),
+  radial-gradient(ellipse 60% 25% at 10% 70%, rgba(241,148,32,.07), transparent 70%),
+  linear-gradient(180deg, #101710 0%, #142014 18%, #1A281A 42%, #1D2B1D 55%, #152015 78%, #0C120C 100%); }
+.k-card { background: rgba(238,242,234,.04); }
+.ph { background: rgba(238,242,234,.04); }
+/* Orbit menu: logo hub with six dish categories circling it */
+.orbit-sec .wrap { display: flex; flex-direction: column; align-items: center; gap: 28px; text-align: center; }
+.orbit-head { display: flex; flex-direction: column; align-items: center; }
+.orbit { --size: min(600px, 100%); --sat: 23%; --rx: 165%; position: relative; width: var(--size); aspect-ratio: 1; max-width: 100%; }
+.orbit-ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.ring-dots { fill: none; stroke: rgba(238,242,234,.35); stroke-width: .5; stroke-dasharray: .01 1.6; stroke-linecap: round; }
+.ring-arc { fill: none; stroke: var(--chili); stroke-width: .7; stroke-linecap: round; stroke-dasharray: 30 209; transform-origin: 50% 50%; animation: spin 14s linear infinite; filter: drop-shadow(0 0 2px rgba(241,148,32,.8)); }
+.hub { position: absolute; left: 50%; top: 50%; width: 46%; aspect-ratio: 1; transform: translate(-50%, -50%); }
+.hub-text { position: absolute; inset: 0; width: 100%; height: 100%; animation: spin 30s linear infinite; }
+.hub-text text { fill: var(--on-herb-soft); font: 600 10px "Outfit", var(--f-body); letter-spacing: .12em; }
+.hub-face { position: absolute; inset: 15%; border-radius: 50%; background: radial-gradient(circle at 50% 40%, #223022, #101710 70%); box-shadow: 0 0 0 1.5px rgba(238,242,234,.12), 0 0 40px rgba(241,148,32,.18) inset, 0 20px 50px rgba(0,0,0,.5); display: grid; place-items: center; overflow: hidden; }
+.hub-face img { grid-area: 1 / 1; display: block; transition: opacity .35s ease, transform .5s cubic-bezier(.2,.7,.2,1); }
+.hub-logo { width: 78%; height: auto; }
+.hub-dish { width: 100%; height: 100%; object-fit: cover; }
+.hub.has-dish .hub-logo { opacity: 0; transform: scale(.8); }
+.hub-dish.pop { animation: hub-pop .5s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes hub-pop { from { opacity: 0; transform: scale(.85) rotate(-8deg); } to { opacity: 1; transform: none; } }
+.sats { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; animation: spin 60s linear infinite; }
+.sat { position: absolute; left: 50%; top: 50%; width: var(--sat); aspect-ratio: 1; --a: calc(var(--i) * 60deg - 90deg);
+  transform: translate(-50%, -50%) rotate(var(--a)) translateX(var(--rx)) rotate(calc(-1 * var(--a)));
+  transition: transform .9s cubic-bezier(.2,.8,.2,1) calc(var(--i) * 70ms), opacity .6s ease calc(var(--i) * 70ms); }
+.orbit.prep .sat { transform: translate(-50%, -50%) scale(.3); opacity: 0; }
+.sat-btn { all: unset; box-sizing: border-box; display: block; width: 100%; height: 100%; border-radius: 50%; cursor: pointer; }
+.sat-in { display: block; width: 100%; height: 100%; border-radius: 50%; position: relative; overflow: hidden; animation: spin 60s linear infinite reverse; border: 2px solid rgba(238,242,234,.25); background: #2A221D; transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease; }
+.sat-img { position: absolute; inset: 0; background-size: cover; background-position: center; transform: scale(1.35); filter: brightness(.6) saturate(1.1); transition: filter .25s ease; }
+.sat-label { position: absolute; inset: 0; display: grid; place-items: center; font: 700 clamp(.72rem, 2.6vw, 1rem) "Outfit", var(--f-body); letter-spacing: .14em; text-transform: uppercase; color: #FAF6F2; text-shadow: 0 1px 6px rgba(0,0,0,.7); }
+.sat-btn:hover .sat-in, .sat-btn:focus-visible .sat-in, .sat-btn[aria-pressed="true"] .sat-in { border-color: var(--chili); box-shadow: 0 0 0 4px rgba(241,148,32,.25), 0 0 24px rgba(241,148,32,.55); }
+.sat-btn:hover .sat-img, .sat-btn[aria-pressed="true"] .sat-img { filter: brightness(.85) saturate(1.2); }
+.sat-btn:focus-visible { outline: none; }
+.orbit:hover .sats, .orbit:hover .sat-in, .orbit.paused .sats, .orbit.paused .sat-in { animation-play-state: paused; }
+.sat-sushi .sat-img, .sat-img.empty { background: radial-gradient(circle at 50% 50%, #FAF6F2 0 14%, #E58C7A 14% 22%, #FAF6F2 22% 30%, #14200F 30% 46%, #2C3A2C 46%); filter: brightness(.55); transform: none; }
+.orbit-info { max-width: 52ch; display: flex; flex-direction: column; align-items: center; gap: 12px; min-height: 5.5em; }
+.orbit-info h3 { font-family: "Outfit", var(--f-body); font-weight: 600; letter-spacing: .2em; text-transform: uppercase; font-size: 1.25rem; color: var(--chili); }
+.orbit-info p { color: var(--ink-soft); }
+@keyframes spin { to { transform: rotate(360deg); } }
+.orbit-sec .wrap { position: relative; z-index: 1; padding-top: 84px; }
+@media (max-width: 720px) { .orbit-sec .wrap { padding-top: 58px; } }
+.ring-dots { stroke: rgba(255,214,120,.75); stroke-width: .9; filter: drop-shadow(0 0 1.2px rgba(255,190,80,.9)); }
+@media (max-width: 520px) { .orbit { --sat: 26%; --rx: 146%; } }
+.lightbox { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+.lb-backdrop { position: absolute; inset: 0; background: rgba(12,9,7,.82); backdrop-filter: blur(6px); animation: lb-fade .3s ease both; }
+.lb-card { position: relative; margin: 0; width: min(920px, 100%); max-height: 100%; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; animation: lb-zoom .45s cubic-bezier(.2,.8,.2,1) both; }
+.lb-card img { width: 100%; max-height: 68vh; object-fit: contain; filter: drop-shadow(0 30px 60px rgba(0,0,0,.6)); }
+.lb-card figcaption { display: flex; flex-direction: column; align-items: center; gap: 10px; max-width: 52ch; }
+.lb-card h3 { font-family: "Outfit", var(--f-body); font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--chili); font-size: 1.4rem; }
+.lb-card p { color: var(--on-herb-soft); }
+.lb-close { position: absolute; top: 0; right: 0; width: 44px; height: 44px; border-radius: 50%; border: 2px solid rgba(238,242,234,.4); background: rgba(14,21,14,.7); color: #EEF2EA; font: 400 1.8rem/1 var(--f-body); cursor: pointer; z-index: 2; }
+.lb-close:hover { border-color: var(--chili); color: var(--chili); }
+@keyframes lb-fade { from { opacity: 0; } }
+@keyframes lb-zoom { from { opacity: 0; transform: scale(.7) translateY(20px); } }
+/* Speisekarte header + Mittagskarte page viewer */
+.menu-head .head { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; }
+button.btn { font-family: var(--f-body); }
+.book { position: fixed; inset: 0; z-index: 110; display: grid; place-items: center; }
+.book-backdrop { position: absolute; inset: 0; background: rgba(10,8,6,.9); backdrop-filter: blur(6px); animation: lb-fade .3s ease both; }
+.book-stage { position: relative; width: min(1200px, 100%); height: 100vh; height: 100dvh; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; padding: max(14px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(14px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+.book-top { display: flex; align-items: center; gap: 14px; color: var(--on-herb); }
+.book-title { font: 600 1rem "Outfit", var(--f-body); letter-spacing: .2em; text-transform: uppercase; color: var(--chili); }
+.book-count { color: var(--on-herb-soft); font-variant-numeric: tabular-nums; margin-left: auto; }
+.book-close { width: 44px; height: 44px; border-radius: 50%; border: 2px solid rgba(238,242,234,.4); background: rgba(14,21,14,.7); color: #EEF2EA; font: 400 1.8rem/1 var(--f-body); cursor: pointer; }
+.book-close:hover { border-color: var(--chili); color: var(--chili); }
+.book-view { flex: 1; min-height: 0; display: grid; place-items: center; perspective: 1800px; touch-action: pan-y pinch-zoom; overflow: hidden; }
+.book-view img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 6px; box-shadow: 0 30px 70px rgba(0,0,0,.6); background: #F3EEE6; transform-origin: center; }
+.book-view img.turn-next { animation: turn-next .5s cubic-bezier(.2,.7,.2,1) both; }
+.book-view img.turn-prev { animation: turn-prev .5s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes turn-next { from { opacity: 0; transform: rotateY(-35deg) translateX(8%); } }
+@keyframes turn-prev { from { opacity: 0; transform: rotateY(35deg) translateX(-8%); } }
+.book-nav { display: flex; align-items: center; justify-content: center; gap: 14px; }
+.book-arrow { width: 52px; height: 52px; border-radius: 50%; border: 2px solid var(--chili); background: transparent; color: var(--chili); font: 400 2rem/1 var(--f-body); cursor: pointer; flex: none; }
+.book-arrow:hover:not(:disabled) { background: var(--chili); color: #1A1205; }
+.book-arrow:disabled { opacity: .3; cursor: default; }
+.book-dots { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: 60%; }
+.book-dots button { width: 9px; height: 9px; padding: 0; border-radius: 50%; border: 0; background: rgba(238,242,234,.3); cursor: pointer; }
+.book-dots button[aria-current="true"] { background: var(--chili); transform: scale(1.3); }
+@media (max-width: 600px) { .book-dots { display: none; } .book-nav { justify-content: space-between; } }
+/* Footer */
+footer { background: var(--herb-deep); color: var(--on-herb-soft); border-top: 2px solid rgba(238,242,234,.12); }
+footer .wrap { padding-block: 40px; display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 28px; font-size: .92rem; }
+footer h4 { margin: 0 0 10px; color: var(--chili); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; }
+footer ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
+footer a { text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+footer .sign { font-family: var(--f-hand); font-size: 1.7rem; color: var(--on-herb); line-height: 1.1; }
+@media (max-width: 760px) { footer .wrap { grid-template-columns: 1fr; } }
+.dock { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px)); z-index: 95; display: flex; align-items: center; gap: 8px; opacity: 0; transform: translateY(16px); pointer-events: none; transition: opacity .3s ease, transform .3s ease; }
+.dock.show { opacity: 1; transform: none; pointer-events: auto; }
+.dock-top { width: 52px; height: 52px; border-radius: 50%; border: 0; background: var(--chili); color: #1A1205; display: grid; place-items: center; cursor: pointer; box-shadow: 0 10px 24px rgba(0,0,0,.45); transition: transform .15s ease; }
+.dock-top:hover { transform: translateY(-3px); }
+.dock-btn { display: none; height: 46px; padding: 0 16px; border-radius: 999px; font: 800 .78rem/46px var(--f-body); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; white-space: nowrap; cursor: pointer; box-shadow: 0 10px 24px rgba(0,0,0,.45); }
+.dock-menu { background: rgba(14,21,14,.92); color: #EEF2EA; border: 2px solid rgba(238,242,234,.55); backdrop-filter: blur(6px); }
+.dock-book { background: #EEF2EA; color: #1A1205; border: 2px solid #EEF2EA; }
+@media (max-width: 760px) {
+  .dock { left: 12px; right: 12px; justify-content: flex-end; }
+  .dock-btn { display: inline-block; flex: 1 1 auto; text-align: center; padding: 0 10px; font-size: .72rem; }
+  .dock-top { width: 46px; height: 46px; flex: none; }
+  footer { padding-bottom: 76px; }
+}
+/* Five Rivers additions */
+.hero-cta { margin-top: 26px; animation: rise .9s cubic-bezier(.2,.7,.2,1) 1.3s both; }
+.logo img { height: 64px; }
+@media (max-width: 520px) { .logo img { height: 50px; } }
+.facts a, .contact dd a { text-decoration: none; }
+.facts a:hover, .contact dd a:hover { text-decoration: underline; text-decoration-color: var(--chili); }
+.reserve-booking:empty { display: none; }
+.reserve-embed > .reserve-alt { font-size: .92rem; text-align: center; color: var(--on-herb-soft); }
+
+</style>
+<script>
+/* language: ?lang= > saved choice > German */
+(function () {
+  var L = ['de', 'en'], q = (location.search.match(/[?&]lang=(de|en)/) || [])[1], s = null;
+  try { s = localStorage.getItem('fr-lang'); } catch (e) {}
+  window.VB_LANG = q || (L.indexOf(s) >= 0 ? s : 'de');
+  window.VB_I18N = {"Five Rivers, zum Seitenanfang": {"en": "Five Rivers, back to top"}, "Sprache": {"en": "Language"}, "Menü": {"en": "Menu"}, "Hauptnavigation": {"en": "Main navigation"}, "Über uns": {"en": "About us"}, "Speisekarte": {"en": "Menu"}, "Galerie": {"en": "Gallery"}, "Catering": {"en": "Catering"}, "Kontakt": {"en": "Contact"}, "Tisch reservieren": {"en": "Book a table"}, "Fünf Geschwister.": {"en": "Five siblings."}, "Zwei Küchen.": {"en": "Two kitchens."}, "Ein Tisch.": {"en": "One table."}, "Berlin-Mitte · Vietnamesische Küche & Sushi": {"en": "Berlin-Mitte · Vietnamese cuisine & sushi"}, "Online bestellen": {"en": "Order online"}, "Auf einen Blick": {"en": "At a glance"}, "Adresse": {"en": "Address"}, "Geöffnet": {"en": "Open"}, "Täglich 11:00–23:00": {"en": "Daily 11:00–23:00"}, "Telefon": {"en": "Phone"}, "Gemeinsam essen: Ente, Reis und Salat zum Teilen": {"en": "Eating together: duck, rice and salad to share"}, "Willkommen bei Five Rivers": {"en": "Welcome to Five Rivers"}, "Familienrezepte im Herzen von Berlin-Mitte.": {"en": "Family recipes in the heart of Berlin-Mitte."}, "Five Rivers wird von fünf Geschwistern geführt. Wir kochen moderne vietnamesische Küche nach den Rezepten unserer Familie und rollen frisches japanisches Sushi.": {"en": "Five Rivers is run by five siblings. We cook modern Vietnamese food from our family's recipes and roll fresh Japanese sushi."}, "Nur wenige Gehminuten vom Bahnhof Friedrichstraße und der Charité entfernt. Frische Zutaten, herzliche Gastfreundschaft und ein Tisch, an dem alle Platz haben.": {"en": "Just a few minutes' walk from Friedrichstraße station and the Charité. Fresh ingredients, warm hospitality and a table with room for everyone."}, "Setz dich zu uns und iss mit uns!": {"en": "Sit down and eat with us!"}, "Was darf's heute sein?": {"en": "What are you in the mood for?"}, "Unsere Küche auf einen Blick": {"en": "Our kitchen at a glance"}, "Vorspeisen": {"en": "Starters"}, "Salate": {"en": "Salads"}, "Nudeln": {"en": "Noodles"}, "Reis": {"en": "Rice"}, "Bowls": {"en": "Bowls"}, "Sushi": {"en": "Sushi"}, "Tippe auf eine Kategorie": {"en": "Tap a category"}, "Vorspeisen, Salate, Nudeln, Reis, Bowls oder Sushi: Wähle aus, worauf du Lust hast.": {"en": "Starters, salads, noodles, rice, bowls or sushi: pick what you feel like."}, "Vorspeisen & Sommerrollen": {"en": "Starters & summer rolls"}, "FIVE RIVERS ✦ BERLIN-MITTE ✦ FIVE RIVERS ✦ BERLIN-MITTE ✦ ": {"en": "FIVE RIVERS ✦ BERLIN-MITTE ✦ FIVE RIVERS ✦ BERLIN-MITTE ✦ "}, "VORSPEISEN ✦ SOMMERROLLEN ✦ ": {"en": "STARTERS ✦ SUMMER ROLLS ✦ "}, "SALATE ✦ PAPAYA ✦ MANGO ✦ AVOCADO ✦ ": {"en": "SALADS ✦ PAPAYA ✦ MANGO ✦ AVOCADO ✦ "}, "NUDELN ✦ PHO ✦ UDON ✦ BUN ✦ ": {"en": "NOODLES ✦ PHO ✦ UDON ✦ BUN ✦ "}, "REIS ✦ CURRY ✦ TERIYAKI ✦ ": {"en": "RICE ✦ CURRY ✦ TERIYAKI ✦ "}, "BOWLS ✦ SASHIMI ✦ ALLES IN EINER SCHALE ✦ ": {"en": "BOWLS ✦ SASHIMI ✦ ALL IN ONE BOWL ✦ "}, "SUSHI ✦ NIGIRI ✦ MAKI ✦ SPECIAL ROLLS ✦ ": {"en": "SUSHI ✦ NIGIRI ✦ MAKI ✦ SPECIAL ROLLS ✦ "}, "Handgerollte Sommerrollen, knusprige Phnom-Penh-Frühlingsrollen, Ha Cao, Edamame und Tatar von Lachs oder Thunfisch.": {"en": "Hand-rolled summer rolls, crispy Phnom Penh spring rolls, Ha Cao, edamame and salmon or tuna tartare."}, "Grüner Papayasalat Nom Du Du, Mango- und Avocadosalat, mit Ente, Lachs, Thunfisch, Rind oder Tofu.": {"en": "Green papaya salad Nom Du Du, mango and avocado salads, with duck, salmon, tuna, beef or tofu."}, "Pho Ha Noi, Bun Nam Bo, Pho Kokos Cream und Udon aus dem Wok, mit Huhn, Ente, Rind, Lachs oder Tofu.": {"en": "Pho Ha Noi, Bun Nam Bo, Pho coconut cream and wok-fried udon, with chicken, duck, beef, salmon or tofu."}, "Rotes Curry, Com Vit mit knuspriger Ente, Lachs Teriyaki und Tuna 5 Rivers, alles mit Duftreis.": {"en": "Red curry, Com Vit with crispy duck, salmon teriyaki and Tuna 5 Rivers, all served with rice."}, "Seafood Bowls mit Lachs, Thunfisch oder Rainbow-Sashimi auf Sushireis, Salat, Avocado und Mango.": {"en": "Seafood bowls with salmon, tuna or rainbow sashimi on sushi rice, salad, avocado and mango."}, "Nigiri, Maki, Inside Out, hausgemachte Special Rolls, Sashimi und Sushi-Menüs zum Teilen.": {"en": "Nigiri, maki, inside-out, homemade special rolls, sashimi and sushi sets to share."}, "Schließen": {"en": "Close"}, "Was heute auf den Tisch kommt": {"en": "What's on the table today"}, "Unsere Speisekarte": {"en": "Our menu"}, "Mittagskarte": {"en": "Lunch menu"}, "Ein Tag in Berlin-Mitte": {"en": "A day in Berlin-Mitte"}, "Vom Mittagstisch bis zum Anstoßen am Abend.": {"en": "From lunch to a toast in the evening."}, "Mittagstisch": {"en": "Lunch"}, "Montag bis Freitag von 11 bis 15 Uhr: schnell, frisch und auch zum Mitnehmen. Nicht an Feiertagen.": {"en": "Monday to Friday, 11 am to 3 pm: quick, fresh and also to take away. Not on public holidays."}, "Feiern im Privatraum": {"en": "Celebrate in our private room"}, "Geburtstag, Teamessen oder Familienfeier: In unserem Privatraum sitzt ihr ganz unter euch. Menü und Getränke auf Anfrage.": {"en": "Birthday, team dinner or family party: our private room is all yours. Menu and drinks on request."}, "Später Hunger": {"en": "Late hunger"}, "Unsere Küche kocht jeden Tag bis 22:50 Uhr, auch am Wochenende. Danach darfst du gern sitzen bleiben und den Abend ausklingen lassen.": {"en": "Our kitchen cooks every day until 10:50 pm, weekends included. Afterwards, feel free to stay and enjoy the rest of your evening."}, "Schau, was gerade kocht!": {"en": "See what's cooking!"}, "Aus unserer Küche": {"en": "From our kitchen"}, "Gedeckter Tisch mit Sharing-Platte und Drinks": {"en": "Set table with sharing platter and drinks"}, "Blauer Cocktail im Martiniglas": {"en": "Blue cocktail in a martini glass"}, "Frischer Lachs wird geschnitten": {"en": "Fresh salmon being sliced"}, "Sommerrollen und Frühlingsrollen mit Dips": {"en": "Summer rolls and spring rolls with dips"}, "Zutaten für unseren Haustee": {"en": "Ingredients for our house tea"}, "Chirashi-Bowl mit Sashimi": {"en": "Chirashi bowl with sashimi"}, "Sushi wird flambiert": {"en": "Sushi being flame-seared"}, "Gemüse im Wok": {"en": "Vegetables in the wok"}, "Inside Out Roll mit Tobiko": {"en": "Inside-out roll with tobiko"}, "Hunger zu Hause oder im Büro?": {"en": "Hungry at home or at the office?"}, "Bestellen, abholen, Catering.": {"en": "Order, pick up, catering."}, "Abholung oder Lieferung": {"en": "Pickup or delivery"}, "Abholung": {"en": "Pickup"}, "Telefonisch unter 030 42141971": {"en": "By phone at 030 42141971"}, "Fingerfood, Sushi-Platten, Buffet": {"en": "Finger food, sushi platters, buffet"}, "Privatraum": {"en": "Private room"}, "Für eure Feier": {"en": "For your celebration"}, "Lust, jemandem eine Freude zu machen?": {"en": "Want to make someone happy?"}, "Gutschein anfragen": {"en": "Request a gift voucher"}, "Wir freuen uns auf dich": {"en": "We look forward to seeing you"}, "Anfahrt": {"en": "Getting here"}, "Öffnungszeiten": {"en": "Opening hours"}, "Montag bis Sonntag": {"en": "Monday to Sunday"}, "11:00–23:00 Uhr": {"en": "11:00–23:00"}, "Küche bis 22:50 Uhr": {"en": "Kitchen until 22:50"}, "E-Mail": {"en": "Email"}, "Route planen": {"en": "Get directions"}, "Bewertungen lesen": {"en": "Read reviews"}, "Online reservieren": {"en": "Book online"}, "Sichere dir deinen Tisch": {"en": "Secure your table"}, "Wähle Personenzahl, Datum und Uhrzeit direkt in unserem Online-Reservierungssystem.": {"en": "Choose party size, date and time directly in our online booking system."}, "Jetzt Tisch reservieren": {"en": "Book a table now"}, "Lieber telefonisch?": {"en": "Prefer to call?"}, "Größere Gruppen bitte per E-Mail an": {"en": "Larger groups please email"}, "Bis bald in der Albrechtstraße!": {"en": "See you soon on Albrechtstraße!"}, "Unser Schwesterrestaurant": {"en": "Our sister restaurant"}, "Folge uns": {"en": "Follow us"}, "Impressum": {"en": "Legal notice"}, "Datenschutz": {"en": "Privacy policy"}, "Nach oben": {"en": "Back to top"}};
+  window.vbT = function (t) { var e = window.VB_I18N[t]; return (window.VB_LANG !== 'de' && e && e[window.VB_LANG]) || t; };
+  document.documentElement.lang = window.VB_LANG;
+})();
+</script>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="logo" href="./" aria-label="Five Rivers, zum Seitenanfang">
+      <img src="img/logo-five-rivers.png" alt="Five Rivers" width="156" height="120"><span>Berlin-Mitte</span>
+    </a>
+    <div class="top-actions">
+    <div class="lang-slot"><div class="lang" id="lang" role="group" aria-label="Sprache">
+      <button type="button" data-lang="de" aria-label="Deutsch" title="Deutsch"><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="10" fill="#000"/><rect y="10" width="30" height="10" fill="#DD0000"/><rect y="20" width="30" height="10" fill="#FFCE00"/></svg></button>
+      <button type="button" data-lang="en" aria-label="English" title="English"><svg viewBox="0 0 60 60" aria-hidden="true"><rect width="60" height="60" fill="#012169"/><path d="M0 0L60 60M60 0L0 60" stroke="#fff" stroke-width="12"/><path d="M0 0L60 60M60 0L0 60" stroke="#C8102E" stroke-width="5"/><path d="M30 0V60M0 30H60" stroke="#fff" stroke-width="18"/><path d="M30 0V60M0 30H60" stroke="#C8102E" stroke-width="10"/></svg></button>
+    </div></div>
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="nav">Menü</button>
+    </div>
+    <nav class="nav" id="nav" aria-label="Hauptnavigation">
+      <a href="#kueche">Über uns</a>
+      <a href="#menu-orbit">Speisekarte</a>
+      <a href="#galerie">Galerie</a>
+      <a href="#bestellen">Catering</a>
+      <a href="#kontakt">Kontakt</a>
+      <a class="btn btn-chili" href="#reservieren">Tisch reservieren</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero on-herb">
+  <div class="hero-bg" aria-hidden="true"><img class="hero-main" src="assets/img/khong-gian-gastraum-tag/khong-gian-gastraum-tag-d-1920.jpg" alt=""></div>
+  <div class="wrap">
+    <div>
+      <span class="hero-kicker">Fünf Geschwister.</span>
+      <h1 class="hero-title"><span class="ln">Zwei Küchen.</span><br><span class="ln">Ein Tisch.</span></h1>
+      <p class="hero-sub">Berlin-Mitte · Vietnamesische Küche &amp; Sushi</p>
+      <div class="btn-row hero-cta">
+        <a class="btn btn-chili" href="#reservieren">Tisch reservieren</a>
+        <a class="btn btn-ghost" href="https://www.foodbooking.com/api/fb/p4_d1_y" target="_blank" rel="noopener">Online bestellen</a>
+      </div>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24 C240 56 480 0 720 22 S1200 52 1440 18 V48 H0Z" fill="#101710"/></svg>
+</section>
+
+<div class="flow">
+<!-- FACTS -->
+<section class="facts" aria-label="Auf einen Blick">
+  <div class="wrap">
+    <div class="fact"><small>Adresse</small><strong>Albrechtstraße 11<br>10117 Berlin</strong></div>
+    <div class="fact"><small>Geöffnet</small><strong>Täglich 11:00–23:00</strong></div>
+    <div class="fact"><small>Telefon</small><strong><a href="tel:+493042141971">030 42141971</a></strong></div>
+  </div>
+</section>
+
+<!-- INTRO -->
+<section class="band intro" id="kueche">
+  <div class="wrap">
+    <figure class="intro-dish intro-photo"><img src="assets/img/gia-dinh-zusammen-essen/gia-dinh-zusammen-essen-d-1200.jpg" alt="Gemeinsam essen: Ente, Reis und Salat zum Teilen" width="1200" height="800" loading="lazy"></figure>
+    <div class="copy">
+      <span class="eyebrow">Willkommen bei Five Rivers</span>
+      <h2>Familienrezepte im Herzen von Berlin-Mitte.</h2>
+      <p class="lead">Five Rivers wird von fünf Geschwistern geführt. Wir kochen moderne vietnamesische Küche nach den Rezepten unserer Familie und rollen frisches japanisches Sushi.</p>
+      <p>Nur wenige Gehminuten vom Bahnhof Friedrichstraße und der Charité entfernt. Frische Zutaten, herzliche Gastfreundschaft und ein Tisch, an dem alle Platz haben.</p>
+      <span class="note">Setz dich zu uns und iss mit uns!</span>
+    </div>
+  </div>
+</section>
+
+<!-- ORBIT MENU -->
+<section class="band orbit-sec" id="menu-orbit" aria-labelledby="orbit-title">
+  <div class="wrap">
+    <div class="orbit-head">
+      <span class="eyebrow">Was darf's heute sein?</span>
+      <h2 id="orbit-title">Unsere Küche auf einen Blick</h2>
+    </div>
+    <div class="orbit" id="orbit">
+      <svg class="orbit-ring" viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="38" class="ring-dots"/>
+        <circle cx="50" cy="50" r="38" class="ring-arc"/>
+      </svg>
+      <div class="hub">
+        <svg class="hub-text" viewBox="0 0 200 200" aria-hidden="true" data-i18n-dyn>
+          <defs><path id="hubPath" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0"/></defs>
+          <text><textPath href="#hubPath" id="hubText" textLength="510" lengthAdjust="spacingAndGlyphs">FIVE RIVERS ✦ BERLIN-MITTE ✦ FIVE RIVERS ✦ BERLIN-MITTE ✦ </textPath></text>
+        </svg>
+        <div class="hub-face">
+          <img class="hub-logo" alt="Five Rivers" src="">
+          <img class="hub-dish" alt="" src="" hidden>
+        </div>
+      </div>
+      <img id="orbitVorSrc" src="assets/img/galerie-sommerrollen/galerie-sommerrollen-d-600.jpg" alt="" hidden>
+      <img id="orbitSalateSrc" src="assets/img/galerie-salat-avocado/galerie-salat-avocado-d-600.jpg" alt="" hidden>
+      <img id="orbitNudelnSrc" src="assets/img/mittagstisch-beef-nudeln/mittagstisch-beef-nudeln-d-1200.jpg" alt="" hidden>
+      <img id="orbitReisSrc" src="assets/img/mon-viet-com-vit-bowl/mon-viet-com-vit-bowl-d-1200.jpg" alt="" hidden>
+      <img id="orbitBowlsSrc" src="assets/img/galerie-chirashi/galerie-chirashi-d-600.jpg" alt="" hidden>
+      <img id="orbitSushiSrc" src="assets/img/catering-sushi-platte/catering-sushi-platte-d-800.jpg" alt="" hidden>
+      <ul class="sats" role="list">
+        <li class="sat" style="--i:0"><button type="button" class="sat-btn" data-dish="vor" aria-pressed="false"><span class="sat-in"><span class="sat-img" aria-hidden="true"></span><span class="sat-label">Vorspeisen</span></span></button></li>
+        <li class="sat" style="--i:1"><button type="button" class="sat-btn" data-dish="salate" aria-pressed="false"><span class="sat-in"><span class="sat-img" aria-hidden="true"></span><span class="sat-label">Salate</span></span></button></li>
+        <li class="sat" style="--i:2"><button type="button" class="sat-btn" data-dish="nudeln" aria-pressed="false"><span class="sat-in"><span class="sat-img" aria-hidden="true"></span><span class="sat-label">Nudeln</span></span></button></li>
+        <li class="sat" style="--i:3"><button type="button" class="sat-btn" data-dish="reis" aria-pressed="false"><span class="sat-in"><span class="sat-img" aria-hidden="true"></span><span class="sat-label">Reis</span></span></button></li>
+        <li class="sat" style="--i:4"><button type="button" class="sat-btn" data-dish="bowls" aria-pressed="false"><span class="sat-in"><span class="sat-img" aria-hidden="true"></span><span class="sat-label">Bowls</span></span></button></li>
+        <li class="sat" style="--i:5"><button type="button" class="sat-btn" data-dish="sushi" aria-pressed="false"><span class="sat-in"><span class="sat-img" aria-hidden="true"></span><span class="sat-label">Sushi</span></span></button></li>
+      </ul>
+    </div>
+    <div class="orbit-info" id="orbitInfo" aria-live="polite" data-i18n-dyn>
+      <h3 id="orbitInfoTitle">Tippe auf eine Kategorie</h3>
+      <p id="orbitInfoText">Vorspeisen, Salate, Nudeln, Reis, Bowls oder Sushi: Wähle aus, worauf du Lust hast.</p>
+    </div>
+  </div>
+</section>
+
+<div class="lightbox" id="lightbox" hidden>
+  <div class="lb-backdrop" data-close></div>
+  <figure class="lb-card" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+    <button type="button" class="lb-close" data-close aria-label="Schließen">×</button>
+    <img id="lbImg" src="" alt="">
+    <figcaption><h3 id="lbTitle"></h3><p id="lbText"></p></figcaption>
+  </figure>
+</div>
+
+<!-- MENU -->
+<section class="band menu-head" id="speisekarte">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <span class="eyebrow">Was heute auf den Tisch kommt</span>
+        <h2>Unsere Speisekarte</h2>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-chili" id="openSpeise" href="assets/pdf/speisekarte-de.pdf" target="_blank" rel="noopener">Speisekarte</a>
+        <a class="btn btn-ghost" id="openBook" href="assets/pdf/mittagskarte.pdf" target="_blank" rel="noopener">Mittagskarte</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- A DAY -->
+<section class="band day on-herb">
+  <div class="wrap">
+    <span class="eyebrow">Ein Tag in Berlin-Mitte</span>
+    <h2>Vom Mittagstisch bis zum Anstoßen am Abend.</h2>
+    <div class="timeline">
+      <div class="slot slot-photo slot-mittag"><time>11:00</time><h3>Mittagstisch</h3><p>Montag bis Freitag von 11 bis 15 Uhr: schnell, frisch und auch zum Mitnehmen. Nicht an Feiertagen.</p></div>
+      <div class="slot slot-photo slot-abend"><time>18:00</time><h3>Feiern im Privatraum</h3><p>Geburtstag, Teamessen oder Familienfeier: In unserem Privatraum sitzt ihr ganz unter euch. Menü und Getränke auf Anfrage.</p></div>
+      <div class="slot slot-photo"><time>22:50</time><h3>Später Hunger</h3><p>Unsere Küche kocht jeden Tag bis 22:50 Uhr, auch am Wochenende. Danach darfst du gern sitzen bleiben und den Abend ausklingen lassen.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="band gallery" id="galerie">
+  <div class="wrap">
+    <span class="eyebrow">Schau, was gerade kocht!</span>
+    <h2>Aus unserer Küche</h2>
+    <div class="gallery-grid">
+      <figure class="shot big"><img src="assets/img/galerie-sharing/galerie-sharing-d-600.jpg" alt="Gedeckter Tisch mit Sharing-Platte und Drinks" loading="lazy"></figure>
+      <figure class="shot tall"><img src="assets/img/galerie-cocktail-blau/galerie-cocktail-blau-d-600.jpg" alt="Blauer Cocktail im Martiniglas" loading="lazy"></figure>
+      <figure class="shot "><img src="assets/img/galerie-lachs-schneiden/galerie-lachs-schneiden-d-600.jpg" alt="Frischer Lachs wird geschnitten" loading="lazy"></figure>
+      <figure class="shot "><img src="assets/img/galerie-sommerrollen/galerie-sommerrollen-d-600.jpg" alt="Sommerrollen und Frühlingsrollen mit Dips" loading="lazy"></figure>
+      <figure class="shot tall"><img src="assets/img/galerie-tee-zutaten/galerie-tee-zutaten-d-600.jpg" alt="Zutaten für unseren Haustee" loading="lazy"></figure>
+      <figure class="shot "><img src="assets/img/galerie-chirashi/galerie-chirashi-d-600.jpg" alt="Chirashi-Bowl mit Sashimi" loading="lazy"></figure>
+      <figure class="shot wide"><img src="assets/img/sushi-flambiert/sushi-flambiert-d-800.jpg" alt="Sushi wird flambiert" loading="lazy"></figure>
+      <figure class="shot "><img src="assets/img/galerie-wok/galerie-wok-d-600.jpg" alt="Gemüse im Wok" loading="lazy"></figure>
+      <figure class="shot wide"><img src="assets/img/galerie-tobiko-roll/galerie-tobiko-roll-d-600.jpg" alt="Inside Out Roll mit Tobiko" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER / CATERING -->
+<section class="band delivery" id="bestellen">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Hunger zu Hause oder im Büro?</span>
+      <h2>Bestellen, abholen, Catering.</h2>
+    </div>
+    <div class="partners">
+      <a class="partner" href="https://www.foodbooking.com/api/fb/p4_d1_y" target="_blank" rel="noopener"><strong>Online bestellen</strong><span>Abholung oder Lieferung</span></a>
+      <a class="partner" href="tel:+493042141971"><strong>Abholung</strong><span>Telefonisch unter 030 42141971</span></a>
+      <a class="partner" href="mailto:info@five-rivers.de?subject=Catering-Anfrage"><strong>Catering</strong><span>Fingerfood, Sushi-Platten, Buffet</span></a>
+      <a class="partner" href="privatraum.html"><strong>Privatraum</strong><span>Für eure Feier</span></a>
+    </div>
+    <p>Lust, jemandem eine Freude zu machen? <a href="mailto:info@five-rivers.de?subject=Gutschein"><strong>Gutschein anfragen</strong></a></p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="band contact on-herb" id="kontakt">
+  <div class="wrap">
+    <div class="info">
+      <span class="eyebrow">Wir freuen uns auf dich</span>
+      <h2>Tisch reservieren</h2>
+      <dl>
+        <dt>Adresse</dt><dd>Albrechtstraße 11<br>10117 Berlin</dd>
+        <dt>Anfahrt</dt><dd>S+U Friedrichstraße</dd>
+        <dt>Öffnungszeiten</dt><dd>Montag bis Sonntag<br>11:00–23:00 Uhr<br>Küche bis 22:50 Uhr</dd>
+        <dt>Telefon</dt><dd><a href="tel:+493042141971">030 42141971</a></dd>
+        <dt>E-Mail</dt><dd><a href="mailto:info@five-rivers.de">info@five-rivers.de</a></dd>
+      </dl>
+      <div class="btn-row">
+        <a class="btn btn-sun" href="https://www.google.com/maps/search/?api=1&amp;query=Five+Rivers+Albrechtstra%C3%9Fe+11+10117+Berlin" target="_blank" rel="noopener">Route planen</a>
+        <a class="btn btn-ghost" href="https://www.tripadvisor.com/Restaurant_Review-g187323-d23232134-Reviews-Five_Rivers-Berlin.html" target="_blank" rel="noopener">Bewertungen lesen</a>
+      </div>
+    </div>
+    <div class="reserve-embed" id="reservieren">
+      <div class="reserve-booking" data-fiverivers-booking></div>
+      <div class="reserve-card" id="reserveCard">
+        <span class="eyebrow">Online reservieren</span>
+        <h3>Sichere dir deinen Tisch</h3>
+        <p>Wähle Personenzahl, Datum und Uhrzeit direkt in unserem Online-Reservierungssystem.</p>
+        <a class="btn btn-chili" href="https://reservieren.five-rivers.de/?src=web" target="_blank" rel="noopener">Jetzt Tisch reservieren</a>
+      </div>
+      <p class="reserve-alt">Lieber telefonisch? <a href="tel:+493042141971">030 42141971</a><br>Größere Gruppen bitte per E-Mail an <a href="mailto:info@five-rivers.de">info@five-rivers.de</a></p>
+      <script>
+        /* Five Rivers booking form (reservieren.five-rivers.de), inline. The booking app only allows embedding on five-rivers.de
+           (CSP frame-ancestors), so elsewhere (local preview) the button card stays. It also stays as fallback until the form has rendered. */
+        (function () {
+          if (['five-rivers.de', 'www.five-rivers.de'].indexOf(location.hostname) < 0) return;
+          var box = document.querySelector('[data-fiverivers-booking]'), card = document.getElementById('reserveCard');
+          var s = document.createElement('script');
+          s.src = 'https://reservieren.five-rivers.de/widget.js';
+          s.async = true;
+          s.setAttribute('data-mode', 'inline');
+          s.setAttribute('data-src', 'web');
+          s.setAttribute('data-lang', window.VB_LANG === 'en' ? 'en' : 'de');
+          document.currentScript.after(s);
+          function check() { if (box.children.length) { card.hidden = true; return true; } }
+          if ('MutationObserver' in window) { var mo = new MutationObserver(function () { if (check()) mo.disconnect(); }); mo.observe(box, { childList: true }); }
+        })();
+      </script>
+    </div>
+  </div>
+</section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p class="sign">Bis bald in der Albrechtstraße!</p>
+      <p style="margin-top:12px">Five Rivers Restaurant<br>Albrechtstraße 11<br>10117 Berlin</p>
+    </div>
+    <div>
+      <h4>Unser Schwesterrestaurant</h4>
+      <ul><li><a href="https://www.gentle.berlin/" target="_blank" rel="noopener">Gentle Restaurant</a></li><li>Reichstagufer 8, 10117 Berlin</li></ul>
+    </div>
+    <div>
+      <h4>Folge uns</h4>
+      <ul>
+        <li><a href="https://www.instagram.com/fiverivers.berlin/" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://www.facebook.com/fiverivers.berlin" target="_blank" rel="noopener">Facebook</a></li>
+        <li><a href="https://www.tripadvisor.com/Restaurant_Review-g187323-d23232134-Reviews-Five_Rivers-Berlin.html" target="_blank" rel="noopener">Tripadvisor</a></li>
+        <li><a href="impressum.html">Impressum</a></li>
+        <li><a href="datenschutz.html">Datenschutz</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var top = document.querySelector('.top');
+  var toggle = document.getElementById('menuToggle');
+  toggle.addEventListener('click', function () {
+    var open = top.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  document.querySelectorAll('.nav a').forEach(function (a) {
+    a.addEventListener('click', function () { top.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); });
+  });
+  /* logo: back to the start of the page (clean URL, menu closed) */
+  document.querySelector('.logo').addEventListener('click', function (e) {
+    e.preventDefault();
+    top.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false');
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  var tabs = document.querySelectorAll('.tab');
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      tabs.forEach(function (t) {
+        var sel = t === tab;
+        t.setAttribute('aria-selected', sel ? 'true' : 'false');
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !sel;
+      });
+    });
+  });
+
+
+  document.querySelectorAll('.chip-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var card = btn.closest('.k-card');
+      var open = btn.getAttribute('aria-expanded') !== 'true';
+      card.querySelectorAll('.chip-btn').forEach(function (b) {
+        b.setAttribute('aria-expanded', 'false');
+        document.getElementById(b.getAttribute('aria-controls')).hidden = true;
+      });
+      if (open) {
+        btn.setAttribute('aria-expanded', 'true');
+        document.getElementById(btn.getAttribute('aria-controls')).hidden = false;
+      }
+    });
+  });
+
+  /* Orbit menu */
+  (function () {
+    var orbit = document.getElementById('orbit');
+    if (!orbit) return;
+    var hub = orbit.querySelector('.hub');
+    var logo = orbit.querySelector('.hub-logo');
+    var dishImg = orbit.querySelector('.hub-dish');
+    var ringText = document.getElementById('hubText');
+    var title = document.getElementById('orbitInfoTitle');
+    var text = document.getElementById('orbitInfoText');
+    var headerLogo = document.querySelector('.logo img');
+    if (headerLogo) logo.src = headerLogo.src;
+    var pick = function (sel) { var el = document.querySelector(sel); return el ? el.src : ''; };
+    var dishes = {
+      vor:    { img: pick('#orbitVorSrc'), name: 'Vorspeisen & Sommerrollen', ring: 'VORSPEISEN ✦ SOMMERROLLEN ✦ ', info: 'Handgerollte Sommerrollen, knusprige Phnom-Penh-Frühlingsrollen, Ha Cao, Edamame und Tatar von Lachs oder Thunfisch.' },
+      salate: { img: pick('#orbitSalateSrc'), name: 'Salate', ring: 'SALATE ✦ PAPAYA ✦ MANGO ✦ AVOCADO ✦ ', info: 'Grüner Papayasalat Nom Du Du, Mango- und Avocadosalat, mit Ente, Lachs, Thunfisch, Rind oder Tofu.' },
+      nudeln: { img: pick('#orbitNudelnSrc'), name: 'Nudeln', ring: 'NUDELN ✦ PHO ✦ UDON ✦ BUN ✦ ', info: 'Pho Ha Noi, Bun Nam Bo, Pho Kokos Cream und Udon aus dem Wok, mit Huhn, Ente, Rind, Lachs oder Tofu.' },
+      reis:   { img: pick('#orbitReisSrc'), name: 'Reis', ring: 'REIS ✦ CURRY ✦ TERIYAKI ✦ ', info: 'Rotes Curry, Com Vit mit knuspriger Ente, Lachs Teriyaki und Tuna 5 Rivers, alles mit Duftreis.' },
+      bowls:  { img: pick('#orbitBowlsSrc'), name: 'Bowls', ring: 'BOWLS ✦ SASHIMI ✦ ALLES IN EINER SCHALE ✦ ', info: 'Seafood Bowls mit Lachs, Thunfisch oder Rainbow-Sashimi auf Sushireis, Salat, Avocado und Mango.' },
+      sushi:  { img: pick('#orbitSushiSrc'), name: 'Sushi', ring: 'SUSHI ✦ NIGIRI ✦ MAKI ✦ SPECIAL ROLLS ✦ ', info: 'Nigiri, Maki, Inside Out, hausgemachte Special Rolls, Sashimi und Sushi-Menüs zum Teilen.' }
+    };
+    var defaultRing = ringText.textContent;
+    var btns = orbit.querySelectorAll('.sat-btn');
+    btns.forEach(function (b) {
+      var d = dishes[b.dataset.dish];
+      var im = b.querySelector('.sat-img');
+      if (d.img) im.style.backgroundImage = 'url("' + d.img + '")'; else im.classList.add('empty');
+    });
+    var current = null;
+    function show(key) {
+      var d = dishes[key];
+      btns.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.dish === key ? 'true' : 'false'); });
+      var r = vbT(d.ring), t = r; while (t.length < 46) t += r; ringText.textContent = t;
+      title.textContent = vbT(d.name);
+      text.textContent = vbT(d.info);
+      if (d.img) {
+        dishImg.src = d.img; dishImg.alt = d.name; dishImg.hidden = false;
+        dishImg.classList.remove('pop'); void dishImg.offsetWidth; dishImg.classList.add('pop');
+        hub.classList.add('has-dish');
+      } else {
+        dishImg.hidden = true; hub.classList.remove('has-dish');
+      }
+      orbit.classList.add('paused');
+      current = key;
+    }
+    function reset() {
+      btns.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+      ringText.textContent = vbT(defaultRing); dishImg.hidden = true; hub.classList.remove('has-dish');
+      title.textContent = vbT('Tippe auf eine Kategorie');
+      text.textContent = vbT('Vorspeisen, Salate, Nudeln, Reis, Bowls oder Sushi: Wähle aus, worauf du Lust hast.');
+      orbit.classList.remove('paused'); current = null;
+    }
+    document.addEventListener('vb-lang', function () { if (current) show(current); else reset(); });
+    var lb = document.getElementById('lightbox');
+    var lastBtn = null;
+    function openLightbox(key, btn) {
+      var d = dishes[key]; if (!d.img) return;
+      lastBtn = btn;
+      document.getElementById('lbImg').src = d.img;
+      document.getElementById('lbImg').alt = d.name;
+      document.getElementById('lbTitle').textContent = d.name;
+      document.getElementById('lbText').textContent = d.info;
+      lb.hidden = false; document.body.style.overflow = 'hidden';
+      lb.querySelector('.lb-close').focus();
+    }
+    function closeLightbox() {
+      if (lb.hidden) return;
+      lb.hidden = true; document.body.style.overflow = '';
+      if (lastBtn) lastBtn.focus({ preventScroll: true });
+      /* back to the logo unless the pointer is still resting on a dish circle */
+      var canHover = window.matchMedia('(hover: hover)').matches;
+      if (!canHover || !lastBtn || !lastBtn.matches(':hover')) reset();
+    }
+    lb.querySelectorAll('[data-close]').forEach(function (el) { el.addEventListener('click', closeLightbox); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLightbox(); });
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () { show(b.dataset.dish); openLightbox(b.dataset.dish, b); });
+      b.addEventListener('mouseenter', function () { if (window.matchMedia('(hover: hover)').matches) show(b.dataset.dish); });
+      b.addEventListener('mouseleave', function () { if (window.matchMedia('(hover: hover)').matches && lb.hidden) reset(); });
+    });
+    /* fly-out entrance when the orbit scrolls into view */
+    if ('IntersectionObserver' in window) {
+      var r = orbit.getBoundingClientRect();
+      if (r.top > window.innerHeight) {
+        orbit.classList.add('prep');
+        var io = new IntersectionObserver(function (es) {
+          es.forEach(function (e) { if (e.isIntersecting) { orbit.classList.remove('prep'); io.disconnect(); } });
+        }, { threshold: 0.25 });
+        io.observe(orbit);
+      }
+    }
+  })();
+
+  /* Menu viewer: Speisekarte + Mittagskarte */
+  (function () {
+    var books = [
+      { btn: document.getElementById('openSpeise'), pages: window.SPEISE_PAGES || [], title: 'Speisekarte' },
+      { btn: document.getElementById('openBook'), pages: window.MITTAG_PAGES || [], title: 'Mittagskarte' }
+    ];
+    var book = document.getElementById('book');
+    if (!book) return;
+    var img = document.getElementById('bookImg'), count = document.getElementById('bookCount'), titleEl = document.getElementById('bookTitle');
+    var prev = document.getElementById('bookPrev'), next = document.getElementById('bookNext');
+    var dots = document.getElementById('bookDots'), stage = book.querySelector('.book-stage');
+    var pages = [], title = '', i = 0, opener = null;
+    function go(n) {
+      if (n < 0 || n >= pages.length) return;
+      var dir = n > i ? 'turn-next' : 'turn-prev'; i = n;
+      img.src = pages[i]; img.alt = vbT(title) + ', ' + vbT('Seite') + ' ' + (i + 1);
+      img.classList.remove('turn-next', 'turn-prev'); void img.offsetWidth; img.classList.add(dir);
+      count.textContent = (i + 1) + ' / ' + pages.length;
+      prev.disabled = i === 0; next.disabled = i === pages.length - 1;
+      Array.prototype.forEach.call(dots.children, function (d, k) { d.setAttribute('aria-current', k === i ? 'true' : 'false'); });
+      if (pages[i + 1]) { var pre = new Image(); pre.src = pages[i + 1]; }
+    }
+    function open(b) {
+      pages = b.pages; title = b.title; opener = b.btn;
+      titleEl.textContent = vbT(title); stage.setAttribute('aria-label', vbT(title));
+      dots.innerHTML = '';
+      pages.forEach(function (_, n) {
+        var d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', vbT('Seite') + ' ' + (n + 1));
+        d.addEventListener('click', function () { go(n); }); dots.appendChild(d);
+      });
+      book.hidden = false; document.body.style.overflow = 'hidden'; i = -1; go(0); book.querySelector('.book-close').focus();
+    }
+    function close() { if (book.hidden) return; book.hidden = true; document.body.style.overflow = ''; if (opener) opener.focus({ preventScroll: true }); }
+    books.forEach(function (b) { if (b.btn && b.pages.length) b.btn.addEventListener('click', function () { open(b); }); });
+    prev.addEventListener('click', function () { go(i - 1); });
+    next.addEventListener('click', function () { go(i + 1); });
+    book.querySelectorAll('[data-book-close]').forEach(function (el) { el.addEventListener('click', close); });
+    document.addEventListener('keydown', function (e) {
+      if (book.hidden) return;
+      if (e.key === 'Escape') close(); else if (e.key === 'ArrowRight') go(i + 1); else if (e.key === 'ArrowLeft') go(i - 1);
+    });
+    /* swipe anywhere in the open viewer (page, margins, backdrop) to turn pages */
+    var x0 = null, y0 = 0;
+    book.addEventListener('touchstart', function (e) {
+      if (e.touches.length !== 1) { x0 = null; return; }
+      x0 = e.touches[0].clientX; y0 = e.touches[0].clientY;
+    }, { passive: true });
+    book.addEventListener('touchend', function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) { e.preventDefault(); go(i + (dx < 0 ? 1 : -1)); }
+    });
+  })();
+})();
+</script>
+<div class="dock" id="dock">
+  <button type="button" class="dock-btn dock-menu" id="dockSpeise">Speisekarte</button>
+  <a class="dock-btn dock-book" href="#reservieren">Tisch reservieren</a>
+  <button type="button" class="dock-top" id="dockTop" aria-label="Nach oben"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</div>
+<script>
+(function () {
+  var dock = document.getElementById('dock');
+  function upd() { dock.classList.toggle('show', scrollY > 320); }
+  addEventListener('scroll', upd, { passive: true }); upd();
+  document.getElementById('dockTop').addEventListener('click', function () { scrollTo({ top: 0, behavior: 'smooth' }); });
+  document.getElementById('dockSpeise').addEventListener('click', function () { var b = document.getElementById('openSpeise'); if (b) b.click(); });
+})();
+</script>
+<script>
+/* swap visible texts and labels to the chosen language */
+(function () {
+  var D = window.VB_I18N, ATTR = ['aria-label', 'alt', 'title'];
+  var nodes = [], els = [];
+  var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: function (n) {
+    var p = n.parentNode; if (!p || /^(SCRIPT|STYLE)$/.test(p.nodeName) || p.closest('[data-i18n-dyn]')) return NodeFilter.FILTER_REJECT;
+    var k = n.nodeValue.replace(/\s+/g, ' ').trim(); return D[k] ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT; } });
+  while (w.nextNode()) { var n = w.currentNode, v = n.nodeValue; nodes.push({ n: n, k: v.replace(/\s+/g, ' ').trim(), a: v.match(/^\s*/)[0], z: v.match(/\s*$/)[0] }); }
+  document.querySelectorAll('[aria-label],[alt],[title]').forEach(function (el) {
+    if (el.closest('[data-i18n-dyn]') || el.closest('#lang')) return;
+    ATTR.forEach(function (a) { var v = el.getAttribute(a); if (v && D[v.trim()]) els.push({ el: el, a: a, k: v.trim() }); });
+  });
+  function apply(lang) {
+    window.VB_LANG = lang; document.documentElement.lang = lang;
+    nodes.forEach(function (o) { o.n.nodeValue = o.a + (lang === 'de' ? o.k : (D[o.k][lang] || o.k)) + o.z; });
+    els.forEach(function (o) { o.el.setAttribute(o.a, lang === 'de' ? o.k : (D[o.k][lang] || o.k)); });
+    document.querySelectorAll('#lang button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.lang === lang ? 'true' : 'false'); });
+    var f = document.querySelector('.reserve-embed iframe');
+    if (f) { var u = f.src.replace(/([?&])lang=[^&]*/, '$1lang=' + lang); if (u === f.src && !/[?&]lang=/.test(u)) u += '&lang=' + lang; if (u !== f.src) f.src = u; }
+    document.dispatchEvent(new CustomEvent('vb-lang', { detail: lang }));
+  }
+  var box = document.getElementById('lang');
+  box.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    var mobile = window.matchMedia('(max-width: 900px)').matches;
+    if (mobile && !box.classList.contains('open')) { box.classList.add('open'); return; }
+    box.classList.remove('open');
+    try { localStorage.setItem('fr-lang', b.dataset.lang); } catch (err) {}
+    apply(b.dataset.lang);
+  });
+  document.addEventListener('click', function (e) { if (!box.contains(e.target)) box.classList.remove('open'); });
+  apply(window.VB_LANG);
+})();
+</script>
+<script>
+/* "Tisch reservieren": direkt zum Reservierungsformular, komplett sichtbar zwischen Kopfzeile und unterer Leiste */
+(function () {
+  function target() { var w = document.getElementById('reservieren'); if (!w) return null; var b = w.querySelector('[data-fiverivers-booking]'), c = document.getElementById('reserveCard'); return (b && b.children.length) ? b : (c && !c.hidden ? c : w); }
+  function go(smooth) {
+    var el = target(); if (!el) return;
+    var head = document.querySelector('.top'), dock = document.getElementById('dock');
+    var hb = head ? head.getBoundingClientRect().bottom : 0; if (hb < 0) hb = 0;
+    var vh = window.innerHeight, foot = 12;
+    if (dock && matchMedia('(max-width: 900px)').matches) foot = dock.offsetHeight + 24;
+    var r = el.getBoundingClientRect(), avail = vh - hb - foot;
+    var off = r.height < avail ? (avail - r.height) / 2 : 8;
+    var y = window.scrollY + r.top - hb - Math.max(8, off);
+    window.scrollTo({ top: Math.max(0, y), behavior: smooth ? 'smooth' : 'auto' });
+  }
+  var until = 0;
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href="#reservieren"]'); if (!a) return;
+    e.preventDefault(); until = Date.now() + 2500;
+    if (history.replaceState) history.replaceState(null, '', '#reservieren');
+    setTimeout(function () { go(true); }, 30);
+    setTimeout(function () { go(true); }, 900);
+  });
+  if (location.hash === '#reservieren') { until = Date.now() + 4000; window.addEventListener('load', function () { setTimeout(function () { go(false); }, 300); }); }
+})();
+</script>
+<script>
+/* Speisekarte PDF follows the chosen language */
+(function () {
+  var a = document.getElementById('openSpeise'); if (!a) return;
+  function upd() { a.href = 'assets/pdf/speisekarte-' + (window.VB_LANG === 'en' ? 'en' : 'de') + '.pdf'; }
+  document.addEventListener('vb-lang', upd); upd();
+})();
+</script>
+</body>
+</html>

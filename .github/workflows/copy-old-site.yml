@@ -1,0 +1,41 @@
+# One-time job: copy images, PDF menus and the sub pages (Privatraum, Impressum, Datenschutz)
+# from the current five-rivers.de (Hostinger) into this repo, before the domain is moved to GitHub Pages.
+# The new index.html is never overwritten.
+name: Copy files from old site
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Mirror old site
+        run: |
+          set -e
+          mkdir -p /tmp/old && cd /tmp/old
+          wget --mirror --page-requisites --no-parent --no-host-directories \
+               --adjust-extension=off --restrict-file-names=unix -e robots=off \
+               --user-agent="Mozilla/5.0" \
+               https://five-rivers.de/ https://five-rivers.de/speisekarte.html https://five-rivers.de/privatraum.html \
+               https://five-rivers.de/impressum.html https://five-rivers.de/datenschutz.html \
+               https://five-rivers.de/assets/pdf/speisekarte-de.pdf https://five-rivers.de/assets/pdf/speisekarte-en.pdf \
+               https://five-rivers.de/assets/pdf/mittagskarte.pdf || true
+          # srcset variants (other widths) referenced in HTML/CSS
+          grep -rhoE 'assets/[A-Za-z0-9_./?=-]+' --include='*.html' --include='*.css' --include='*.js' . | sed 's/?.*//' | sort -u > /tmp/list.txt || true
+          while read -r p; do [ -f "$p" ] || { mkdir -p "$(dirname "$p")"; wget -q -O "$p" "https://five-rivers.de/$p" || rm -f "$p"; }; done < /tmp/list.txt
+          find . -name '*\?*' -exec sh -c 'mv "$1" "${1%%\?*}"' _ {} \;
+          ls -R | head -200
+      - name: Copy into repo (keep new index.html)
+        run: |
+          set -e
+          cp -rn /tmp/old/assets ./ 2>/dev/null || cp -r /tmp/old/assets ./
+          for f in speisekarte.html privatraum.html impressum.html datenschutz.html robots.txt sitemap.xml; do
+            [ -f "/tmp/old/$f" ] && cp "/tmp/old/$f" "./$f" || true
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Copy images, menus and sub pages from the old five-rivers.de"
+          git push
