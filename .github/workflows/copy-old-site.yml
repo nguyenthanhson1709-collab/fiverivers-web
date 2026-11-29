@@ -24,7 +24,13 @@ jobs:
                https://five-rivers.de/assets/pdf/mittagskarte.pdf || true
           # srcset variants (other widths) referenced in HTML/CSS
           grep -rhoE 'assets/[A-Za-z0-9_./?=-]+' --include='*.html' --include='*.css' --include='*.js' . | sed 's/?.*//' | sort -u > /tmp/list.txt || true
-          while read -r p; do [ -f "$p" ] || { mkdir -p "$(dirname "$p")"; wget -q -O "$p" "https://five-rivers.de/$p" || rm -f "$p"; }; done < /tmp/list.txt
+          set +e
+          while read -r p; do
+            case "$p" in */) continue;; esac
+            [ -e "$p" ] && continue
+            mkdir -p "$(dirname "$p")"; wget -q -O "$p" "https://five-rivers.de/$p" || rm -f "$p"
+          done < /tmp/list.txt
+          set -e
           find . -name '*\?*' -exec sh -c 'mv "$1" "${1%%\?*}"' _ {} \;
           ls -R | head -200
       - name: Copy into repo (keep new index.html)
