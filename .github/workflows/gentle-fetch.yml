@@ -10,6 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: sudo apt-get install -y -qq whois dnsutils >/dev/null 2>&1 || true
       - run: bash fetch.sh
       - run: |
           git config user.name "github-actions"
