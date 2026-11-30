@@ -1,11 +1,11 @@
 == A
-185.230.63.171
 185.230.63.107
+185.230.63.171
 185.230.63.186
 == AAAA
 == NS
-ns11.wixdns.net.
 ns10.wixdns.net.
+ns11.wixdns.net.
 == MX
 10 mx00.ionos.de.
 == TXT
@@ -14,8 +14,8 @@ ns10.wixdns.net. support.wix.com. 2024050600 10800 3600 1209600 3600
 == www
 cdn3.wixdns.net.
 cfd.wixdns.net.
-172.66.3.8
 162.159.143.12
+172.66.3.8
 == whois
 Domain Name: gentle.berlin
 Registry Domain ID: D0000588590-BERLIN
@@ -33,7 +33,7 @@ Name Server: ns10.wixdns.net
 Name Server: ns11.wixdns.net
 DNSSEC: unsigned
 URL of the ICANN Whois Inaccuracy Complaint Form: https://www.icann.org/wicf/
->>> Last update of Whois database: 2026-11-30T14:53:15Z <<<
+>>> Last update of Whois database: 2026-11-30T15:04:37Z <<<
 
 For more information on Whois status codes, please visit https://icann.org/epp
 
