@@ -1,32 +1,6 @@
-== A
-185.199.108.153
-185.199.111.153
-185.199.109.153
-185.199.110.153
-== AAAA
-== NS
-ns1106.ui-dns.com.
-ns1024.ui-dns.org.
-ns1063.ui-dns.de.
-ns1063.ui-dns.biz.
-== MX
-10 mx01.ionos.de.
-10 mx00.ionos.de.
-== www
-nguyenthanhson1709-collab.github.io.
-185.199.108.153
-185.199.109.153
-185.199.110.153
-185.199.111.153
-== @ns1063
-185.199.111.153
-185.199.110.153
-185.199.109.153
-185.199.108.153
-== http
-HTTP/1.1 404 Not Found
-Connection: keep-alive
-Content-Length: 9115
-Server: GitHub.com
-Content-Type: text/html; charset=utf-8
-301
+http://gentle.berlin/ 200 
+https://gentle.berlin/ 000 
+http://www.gentle.berlin/ 301 http://gentle.berlin/
+https://gentle.berlin/impressum.html 000 
+https://gentle.berlin/img/gastraum-abend-bar.jpg 000 
+https://gentle.berlin/pdf/speisekarte-de.pdf 000 
