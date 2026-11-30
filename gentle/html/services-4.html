@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light">
+  <title>Checking Your Request</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    :root {
+      --ink: #000;
+      --ink-soft: #333;
+      --bg: #fff;
+      --line: #e3e3e3;
+      --pad-inline: clamp(20px, 6vw, 96px);
+      --pad-block: clamp(28px, 7vh, 80px);
+      --font: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font);
+      -webkit-font-smoothing: antialiased;
+      margin: 0;
+    }
+
+    #root {
+      align-items: center;
+      display: flex;
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding: var(--pad-block) var(--pad-inline);
+    }
+
+    @media (max-width: 899px) and (min-height: 700px) {
+      #root { align-items: flex-start; padding-block-start: clamp(28px, 22vh, 200px); }
+    }
+
+    .page {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(24px, 5vw, 72px);
+      margin-inline: auto;
+      max-width: 1440px;
+      min-width: 0;
+      width: 100%;
+    }
+
+    @media (min-width: 900px) {
+      .page { align-items: center; flex-direction: row; }
+    }
+
+    .content { flex: 1 1 auto; min-width: 0; }
+
+    .eyebrow {
+      font-size: clamp(0.75rem, 1.5vw, 1rem);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      margin: 0;
+    }
+
+    .subject {
+      align-items: center;
+      display: flex;
+      font-size: clamp(1.75rem, 7vw, 4.5rem);
+      gap: 0.22em;
+      margin: clamp(14px, 2.6vh, 30px) 0;
+      min-width: 0;
+    }
+
+    .subject.wrapped { align-items: flex-start; }
+
+    .favicon {
+      border-radius: 0.12em;
+      flex: none;
+      height: 0.78em;
+      max-height: 48px;
+      max-width: 48px;
+      min-height: 18px;
+      min-width: 18px;
+      object-fit: contain;
+      width: 0.78em;
+    }
+
+    .subject.wrapped .favicon { margin-top: 0.12em; }
+
+    .domain {
+      flex: 1 1 0%;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      min-width: 0;
+      white-space: nowrap;
+    }
+
+    .domain.wrap { overflow-wrap: anywhere; white-space: normal; }
+
+    .code {
+      font-size: clamp(4.5rem, 40vw, 16rem);
+      font-weight: 400;
+      letter-spacing: -0.06em;
+      line-height: 0.85;
+      margin: clamp(8px, 1.5vh, 20px) 0 clamp(16px, 3vh, 36px) -0.04em;
+    }
+
+    .code.wide { font-size: clamp(3.5rem, 30vw, 12rem); }
+
+    .desc {
+      color: var(--ink-soft);
+      font-size: clamp(1rem, 2vw, 1.5rem);
+      line-height: 1.4;
+      margin: 0;
+      max-width: 34ch;
+      text-wrap: pretty;
+    }
+
+    .widget { margin-top: clamp(20px, 3.5vh, 40px); min-height: 65px; min-width: min(300px, 100%); }
+
+    .cfErrorBox {
+      color: var(--ink-soft);
+      font-size: clamp(0.8rem, 1.3vw, 0.95rem);
+      line-height: 1.5;
+      margin-top: clamp(18px, 3vh, 36px);
+      max-width: 60ch;
+      opacity: 0;
+      overflow-wrap: anywhere;
+      transition: opacity 0.15s ease-in;
+      user-select: none;
+    }
+
+    .cfErrorBox.revealed { opacity: 1; user-select: text; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cfErrorBox { transition: none; }
+    }
+
+    .spinner {
+      animation: spin 0.8s linear infinite;
+      border: 2px solid var(--line);
+      border-radius: 50%;
+      border-top-color: var(--ink);
+      height: 22px;
+      margin: clamp(16px, 3vh, 32px) 0 0;
+      width: 22px;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .spinner { animation-duration: 2.4s; }
+    }
+
+    .art { margin-inline: auto; max-width: 300px; width: 100%; }
+    .art svg { display: block; height: auto; width: 100%; }
+
+    @media (min-width: 900px) {
+      .art { flex: 0 1 38%; margin-inline: 0; max-width: 440px; }
+    }
+
+    @media (max-height: 560px) and (max-width: 899px) {
+      .art { display: none; }
+    }
+
+  </style>
+<meta http-equiv="refresh" content="360"></head>
+<body>
+  <div id="root">
+    <div class="page" data-hook="error-app">
+      <div class="content" data-hook="error-layout">
+        <p class="eyebrow">CHECKING YOUR REQUEST</p>
+        <div class="subject">
+          <img class="favicon" id="favicon" alt="" hidden>
+          <span class="domain" id="domain"></span>
+        </div>
+        <p class="desc" data-hook="error-description">Please wait while we verify your request.<br>This will only take a moment.</p>
+        <div class="widget"><div class="main-wrapper" role="main"><div class="main-content"><noscript><div class="h2"><span id="challenge-error-text">Enable JavaScript and cookies to continue</span></div></noscript></div></div><script>(function(){window._cf_chl_opt = {cFPWv: 'g',cH: '6O1EIhdncFmQ55PPvgdsmHiUg3u.NdnoLUrrXfN67bw-1796048083-1.2.1.1-DWizTp9pAPRTogIl6pDgsXH.5achr3uC48kxD.p3aNQiSkZlLrV2042DN7q_ezWn',cITimeS: '1796048083',cRay: 'a62a75cb98717fee',cTplC:1,cTplO:1,cTplV:5,cType: 'managed',cUPMDTk:"/services-4?__cf_chl_tk=5wGyW75Kqs7qIjnTYQXSFaIaZqJaBvifoLURgOQG1hw-1796048083-1.0.1.1-.BB3srsyIMgJMtfvVBdcY3.tQ9iIbMx4s.piwSO7J2c",cvId: '3',cZone: 'www.gentle.berlin',fa:"/services-4?__cf_chl_f_tk=5wGyW75Kqs7qIjnTYQXSFaIaZqJaBvifoLURgOQG1hw-1796048083-1.0.1.1-.BB3srsyIMgJMtfvVBdcY3.tQ9iIbMx4s.piwSO7J2c",md: 'JqaQulzmxgGkXlIw.AryMTwNWAo3QX.RpNaA0OW30So-1796048083-1.2.1.1-UjWtEvTyoQGExqLgFyWDVmbERCBpUdcDQQObqCN462RqPkTp.54fKtoAvHaizkt4MbKnvEdRrPMc0oOm3ktvJLcmZii8SEBIZ1yD1sJSmH64kRw2iPl7ToCOB8Nfs6Og18AjRuykUwW63fX4itIOK8VAZpvG54gbI141hosuVKZYUs3pO3v4fmrJ8bfKczStbno..Qx449_AYJiXq1FYBwfWIBtSqh09Z971UJXhdCqG5sHhxU7_Xq7QW08MuLAPpvYsEHiQ793VnwzmJuHHpd3bzs1gp2nRbBjvQIjC61V1yPC57XcVV_PL9oxuRJDg8fheIWJ5PqeKhy0fvipC5v1KuAFV46UgZUXokKJbYxFHXbDOUDP.LNT.nU16Zmg1Gb4j_rrETAUuNwsD59LDctwgk2NTnfJsIqFwQ121Npj6_J9a9IHGF0GdbvsvFIvVPgk3DVTDR3p4Ng98KnBNSrftPaVYRNxX0uHAvGkYmmtZcVqWtLCz6XJG8mhbxvGac49nima8d4mJ.xFIoxuKVImu3rl7CBMsyCnAVUDbO8gjHWMlbfePdk2RObX6RKoE3TPf5ci4br1LNLlxfXXGLe4v8j6SgoOCtvVdDHybkST5PMDjVZqfrtUCnhsuzZUQYbJixEL.DJWjAfeFcGJN03olTV9sZEfINAEEoF.kvhuUvUfDeakR4ji.6Q22mMxGC1mQKm7RI_IsN_HfpNlWJeLrAea1VMELvXoOPN.RZF9OujcV4MX9nqlFwFQvr72akuJn.nJcaIKMM3puJCFKX7LaRZfZe20nAL5iRg5yYn9fn7vA_ft5RC5akMcETAwnKFQDsTR7tOIbyG9XH_zpGlKa3lnzddWO3HQxgHsJPWGwyXfl9QaoNY6YdoT7G9HgGL_KS7MaVSLwihyTJyWKmrtFv2EJUgpg3Ehuti5NYLxDu71ySbtCocue3BQw_Nd52Z0iI_qLlCYrdSJiuB4LyIEyPvtWF9qz1CqM9Ek4K5zPGzBWva6W4iFISOOroQDt1CIwfgPraKNAB7lJIU9lTw',mdrd: '',};var a = document.createElement('script');a.src = '/cdn-cgi/challenge-platform/h/g/orchestrate/chl_page/v1?ray=a62a75cb98717fee';window._cf_chl_opt.cOgUHash = location.hash === '' && location.href.indexOf('#') !== -1 ? '#' : location.hash;window._cf_chl_opt.cOgUQuery = location.search === '' && location.href.slice(0, location.href.length - window._cf_chl_opt.cOgUHash.length).indexOf('?') !== -1 ? '?' : location.search;if (window.history && window.history.replaceState) {var ogU = location.pathname + window._cf_chl_opt.cOgUQuery + window._cf_chl_opt.cOgUHash;history.replaceState(null, null,"/services-4?__cf_chl_rt_tk=5wGyW75Kqs7qIjnTYQXSFaIaZqJaBvifoLURgOQG1hw-1796048083-1.0.1.1-.BB3srsyIMgJMtfvVBdcY3.tQ9iIbMx4s.piwSO7J2c"+ window._cf_chl_opt.cOgUHash);a.onload = function() {history.replaceState(null, null, ogU);}}document.getElementsByTagName('head')[0].appendChild(a);}());</script></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var MIN_SIZE = 22;
+      var subject = document.querySelector('.subject');
+      var domain = document.getElementById('domain');
+      var favicon = document.getElementById('favicon');
+
+      var hostname = window.location.hostname;
+      var labels = hostname.split('.');
+
+      function render(withHints) {
+        if (!withHints) {
+          domain.textContent = hostname;
+          return;
+        }
+        domain.textContent = '';
+        labels.forEach(function (label, i) {
+          if (i > 0) {
+            domain.appendChild(document.createElement('wbr'));
+            domain.appendChild(document.createTextNode('.'));
+          }
+          domain.appendChild(document.createTextNode(label));
+        });
+      }
+
+      function textWidth() {
+        var range = document.createRange();
+        range.selectNodeContents(domain);
+        return range.getBoundingClientRect().width;
+      }
+
+      function fit() {
+        domain.classList.remove('wrap');
+        subject.classList.remove('wrapped');
+        subject.style.fontSize = '';
+        render(false);
+
+        var size = parseFloat(window.getComputedStyle(subject).fontSize);
+        var guard = 0;
+        while (textWidth() > domain.clientWidth && size > MIN_SIZE && guard++ < 60) {
+          size = Math.max(MIN_SIZE, size * 0.94);
+          subject.style.fontSize = size + 'px';
+        }
+
+        if (textWidth() > domain.clientWidth) {
+          domain.classList.add('wrap');
+          subject.classList.add('wrapped');
+          render(true);
+        }
+      }
+
+      fit();
+
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+      window.addEventListener('resize', fit);
+      window.addEventListener('orientationchange', fit);
+
+      favicon.onload = function () {
+        if (this.naturalWidth > 0 && this.naturalHeight > 0) this.hidden = false;
+        else this.remove();
+        fit();
+      };
+      favicon.onerror = function () { this.remove(); fit(); };
+      favicon.src = window.location.origin + '/favicon.ico';
+    })();
+  </script>
+</body>
+</html>
