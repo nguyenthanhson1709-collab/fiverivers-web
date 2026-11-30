@@ -445,6 +445,15 @@ footer .sign { font-family: var(--f-hand); font-size: 1.7rem; color: var(--on-he
 .facts a:hover, .contact dd a:hover { text-decoration: underline; text-decoration-color: var(--chili); }
 .reserve-booking:empty { display: none; }
 .anchor-alias { position: absolute; top: 0; }
+/* Hero photo: sharp in the middle, blurred and darker towards both sides */
+@media (min-width: 861px) {
+  .hero-bg::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    -webkit-mask-image: linear-gradient(90deg, #000 0%, rgba(0,0,0,.55) 18%, transparent 36%, transparent 64%, rgba(0,0,0,.55) 82%, #000 100%);
+    mask-image: linear-gradient(90deg, #000 0%, rgba(0,0,0,.55) 18%, transparent 36%, transparent 64%, rgba(0,0,0,.55) 82%, #000 100%); }
+  .hero-bg::after { z-index: 2; background:
+    linear-gradient(90deg, rgba(14,21,14,.86) 0%, rgba(14,21,14,.5) 22%, rgba(14,21,14,.18) 42%, rgba(14,21,14,.18) 58%, rgba(14,21,14,.5) 78%, rgba(14,21,14,.86) 100%),
+    linear-gradient(180deg, rgba(14,21,14,0) 45%, rgba(14,21,14,.55) 100%); }
+}
 .hero h1.hero-wordmark { letter-spacing: 0; line-height: 1; margin-top: 10px; }
 .hero-wordmark .ln { display: block; }
 .hero-wordmark svg { display: block; width: clamp(280px, 50vw, 620px); height: auto; color: #EEF2EA; filter: drop-shadow(0 2px 14px rgba(0,0,0,.35)); }
