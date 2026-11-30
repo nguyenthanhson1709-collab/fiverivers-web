@@ -1,2 +1,2 @@
 mkdir -p gentle
-{ for t in A AAAA NS MX; do echo "== $t"; dig +short gentle.berlin $t; done; echo "== www"; dig +short www.gentle.berlin; echo "== @ns1063"; dig +short gentle.berlin A @ns1063.ui-dns.de; echo "== http"; curl -sI http://gentle.berlin | head -5; curl -s https://nguyenthanhson1709-collab.github.io/gentle-web/ -o /dev/null -w "%{http_code}\n"; } > gentle/dns.txt 2>&1
+{ for u in http://gentle.berlin/ https://gentle.berlin/ http://www.gentle.berlin/ https://gentle.berlin/impressum.html https://gentle.berlin/img/gastraum-abend-bar.jpg https://gentle.berlin/pdf/speisekarte-de.pdf; do curl -s -o /tmp/o -w "$u %{http_code} %{redirect_url}\n" "$u"; done; curl -s https://gentle.berlin/ | grep -o '<title>[^<]*'; } > gentle/dns.txt 2>&1
