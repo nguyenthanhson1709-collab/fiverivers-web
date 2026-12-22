@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#172017">
+<link rel="icon" type="image/png" href="../../img/logo-five-rivers.png">
+<link rel="apple-touch-icon" href="../../img/logo-five-rivers.png">
+<title>Mitarbeiter · Gutscheine · Five Rivers</title>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<style>
+:root{color-scheme:dark;--bg:#101710;--herb:#172017;--ink:#EEF2EA;--muted:#A3B09F;--red:#F19420;--red2:#FFB04D;--on:#1A1205;--green:#3f9a5c;--gold:#F5CF4F;--line:#2C3A2C;--panel:#1D291D}
+
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+img{max-width:100%}
+.preview{background:#F5CF4F;color:#101710;text-align:center;font:600 14px Figtree,sans-serif;padding:8px 16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+header.top{background:var(--herb);color:var(--ink);border-bottom:1px solid var(--line);padding-block:14px}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px;color:var(--red)}.logo svg{width:80px;height:52px}
+.logo small{font:600 15px Figtree,sans-serif;color:var(--muted)}
+.tabs{display:flex;gap:6px;background:var(--panel);padding:4px;border-radius:999px}
+.tabs button{border:0;background:transparent;color:var(--ink);font:600 14px Figtree,sans-serif;padding:8px 14px;border-radius:999px;cursor:pointer;min-height:36px}
+.tabs button[aria-pressed=true]{background:var(--red);color:var(--on)}
+h1{font:400 clamp(32px,4.4vw,48px)/1.08 "Bagel Fat One",Figtree,sans-serif;letter-spacing:-.01em;margin:0 0 8px}
+.lead{color:var(--muted);margin:0 0 24px;max-width:60ch}
+.shop{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.stick{position:sticky;top:16px}
+.card{aspect-ratio:1.6;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.45);position:relative;background:var(--herb);border:1px solid var(--line)}
+.card svg{position:absolute;inset:0;width:100%;height:100%}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin-top:18px;font-size:14px;color:var(--muted)}
+.facts b{display:block;color:var(--ink);font-size:15px}
+form{display:grid;gap:20px}
+fieldset{border:0;padding:0;margin:0}
+legend,label.l{font-weight:600;margin-bottom:8px;display:block}
+.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.chips button{min-height:48px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;font:600 17px Figtree,sans-serif;cursor:pointer;white-space:nowrap}
+.chips button:hover{border-color:var(--red2)}
+.chips button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:var(--on)}
+input,textarea{width:100%;font:16px Figtree,sans-serif;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--red2);outline-offset:2px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.hint{font-size:13px;color:var(--muted);margin-top:6px}
+.err{font-size:13px;color:var(--red2);margin-top:6px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.check input{width:20px;height:20px;margin-top:2px;flex:none}
+.pay{min-height:54px;border:0;border-radius:14px;background:var(--red);color:var(--on);font:800 18px Figtree,sans-serif;cursor:pointer;width:100%}
+.pay:hover{background:var(--red2)}
+.secure{font-size:13px;color:var(--muted);text-align:center;margin-top:-8px}
+.done{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;font-size:15px}
+.done b{color:var(--green)}
+.how{background:var(--panel);border-top:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.steps h3{font:400 22px/1.2 "Bagel Fat One",Figtree,sans-serif;margin:8px 0 4px}
+.steps p{margin:0;color:var(--muted);font-size:15px}
+.ico{width:44px;height:44px;border-radius:12px;background:var(--red);display:grid;place-items:center}
+footer{font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer a{color:inherit}
+.staff{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,48px);align-items:start}
+.scan{display:flex;gap:8px}
+.scan input{font:800 20px/1 Figtree,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.scan button,.redeem button{min-height:48px;border:0;border-radius:12px;background:var(--ink);color:var(--bg);font:600 15px Figtree,sans-serif;padding:0 18px;cursor:pointer;white-space:nowrap}
+.result{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.result .head{background:var(--green);color:#fff;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.result .head.bad{background:var(--red2)}
+.bal{font:400 clamp(36px,5vw,52px)/1 "Bagel Fat One",Figtree,sans-serif;white-space:nowrap}
+.result .body{padding:18px;display:grid;gap:14px}
+.redeem{display:flex;gap:8px}
+.log{margin:0;padding:0;list-style:none;font-size:14px}
+.log li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
+.log span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.note{font-size:13px;color:var(--muted)}
+.paybar{display:none}
+.qrbtn{width:100%;min-height:64px;display:flex;align-items:center;justify-content:center;gap:12px;border:0;border-radius:14px;background:var(--red);color:var(--on);font:800 19px Figtree,sans-serif;cursor:pointer}
+.qrbtn:hover{background:var(--red2)}
+.cam{margin-top:12px;background:#000;border-radius:14px;padding:16px;text-align:center;color:#EEF2EA}
+.cam p{margin:10px 0 0;font-size:14px}
+.vf{position:relative;aspect-ratio:1;max-width:260px;margin:0 auto;border-radius:12px;background:radial-gradient(circle at 50% 45%,#3a3029,#0b0908);overflow:hidden;box-shadow:inset 0 0 0 3px var(--red)}
+.vf span{position:absolute;left:8%;right:8%;height:3px;background:var(--red);top:10%;animation:sc 1.4s ease-in-out infinite alternate}
+@keyframes sc{to{top:88%}}
+@media(prefers-reduced-motion:reduce){.vf span{animation:none;top:50%}}
+.drop{position:relative;display:flex;align-items:center;gap:14px;padding:14px;border:2px dashed var(--red);border-radius:14px;background:var(--panel);cursor:pointer}
+.drop:hover,.drop.over{background:#2A3A2A}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.thumb{flex:none;width:72px;height:72px;border-radius:10px;background:var(--bg);color:var(--red);display:grid;place-items:center;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.dtxt{display:grid;gap:2px;font-size:14px;color:var(--muted)}
+.dtxt b{color:var(--ink);font-size:16px;overflow-wrap:anywhere}
+.del{margin-top:8px;min-height:36px;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:10px;padding:0 12px;cursor:pointer;font:600 14px Figtree,sans-serif}
+input[type=checkbox]{accent-color:var(--red)}
+.paybar[hidden]{display:none!important}
+.scan button,.redeem button{flex:none}
+.scan input,.redeem input{flex:1 1 0}
+@media(max-width:820px){.shop,.staff{grid-template-columns:minmax(0,1fr)}.stick{position:static}.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.paybar{display:flex;position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));gap:12px;align-items:center;justify-content:space-between;font-weight:600}.paybar button{min-height:46px;border:0;border-radius:12px;background:var(--red);color:var(--on);font:700 15px Figtree,sans-serif;padding:0 16px}.row2{grid-template-columns:minmax(0,1fr)}.logo small{display:none}}
+
+.who{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted)}
+.who b{color:var(--ink)}
+.role{font-size:12px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--panel);color:var(--gold)}
+.out{min-height:36px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:0 12px;cursor:pointer;font:600 14px Figtree,sans-serif}
+.login{max-width:420px;margin:0 auto;background:var(--herb);border:1px solid var(--line);border-radius:18px;padding:28px;display:grid;gap:16px}
+.login h1{font-size:34px;margin:0}
+.login button[type=submit]{min-height:52px;border:0;border-radius:12px;background:var(--red);color:var(--on);font:800 17px Figtree,sans-serif;cursor:pointer}
+.login a{color:var(--muted);font-size:14px}
+.tabs2{display:flex;gap:6px;margin-bottom:24px;border-bottom:1px solid var(--line)}
+.tabs2 button{border:0;background:none;color:var(--muted);font:700 16px Figtree,sans-serif;padding:10px 4px;margin-right:18px;border-bottom:3px solid transparent;cursor:pointer}
+.tabs2 button[aria-selected=true]{color:var(--ink);border-color:var(--red)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin-bottom:20px}
+.kpi{background:var(--herb);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi span{font-size:13px;color:var(--muted)}
+.kpi b{display:block;font:400 28px/1.1 "Bagel Fat One",Figtree,sans-serif;margin-top:4px;white-space:nowrap}
+.filt{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.filt select,.filt input{width:auto;min-width:160px}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:13px;color:var(--muted);font-weight:600;background:var(--herb)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:0}
+select{font:16px Figtree,sans-serif;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+@media(max-width:600px){.who .nm{display:none}}
+
+.keypad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.keypad button{min-height:60px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;font:800 24px Figtree,sans-serif;cursor:pointer}
+.keypad button:active{background:var(--panel)}
+.dots{display:flex;justify-content:center;gap:14px;margin:4px 0}
+.dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--muted)}
+.dots i.on{background:var(--red);border-color:var(--red)}
+.linkbtn{background:none;border:0;color:var(--muted);text-decoration:underline;font:14px Figtree,sans-serif;cursor:pointer;justify-self:center}
+#reader{width:100%;max-width:320px;margin:0 auto;border-radius:12px;overflow:hidden}
+.muted{color:var(--muted)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="frLogo" viewBox="60 48 660 428"><g fill="currentColor"><path d="M60,48h120v22h-120ZM60,115h104v22h-104ZM60,115h22v89h-22ZM204,48h22v156h-22ZM341.00,48.00 L364.00,48.00 L346.68,95.00 L323.68,95.00ZM249.00,48.00 L272.00,48.00 L306.50,141.60 L316.67,114.00 L339.67,114.00 L306.50,204.00ZM387,48h117v22h-117ZM387,115h108v22h-108ZM387,182h117v22h-117Z"/><path d="M60,319H118.5A43.5,43.5 0 0 1 118.5,406H60V384H118.5A21.5,21.5 0 0 0 118.5,341H60ZM60,384h22v91h-22ZM104.00,423.00 L129.00,423.00 L162.00,475.00 L137.00,475.00ZM185,319h22v156h-22ZM322.00,319.00 L345.00,319.00 L327.68,366.00 L304.68,366.00ZM230.00,319.00 L253.00,319.00 L287.50,412.60 L297.67,385.00 L320.67,385.00 L287.50,475.00ZM367,319h117v22h-117ZM367,386h108v22h-108ZM367,453h117v22h-117ZM508,319H566.5A43.5,43.5 0 0 1 566.5,406H508V384H566.5A21.5,21.5 0 0 0 566.5,341H508ZM508,384h22v91h-22ZM552.00,423.00 L577.00,423.00 L610.00,475.00 L585.00,475.00ZM675.06,476.50 C678.13,476.36 680.62,476.10 682.31,475.73 C682.93,475.59 684.11,475.37 684.93,475.24 C687.33,474.84 689.65,474.18 691.02,473.49 C691.27,473.36 692.26,472.94 693.20,472.55 C695.99,471.42 699.57,469.39 701.60,467.78 C702.20,467.30 703.07,466.65 703.54,466.32 C704.00,465.99 704.87,465.18 705.47,464.52 C706.07,463.86 707.27,462.58 708.15,461.69 C710.11,459.67 710.06,459.73 711.59,457.38 C715.74,450.96 715.98,450.54 717.01,447.62 C717.34,446.70 717.81,445.43 718.04,444.80 C719.76,440.26 720.34,431.46 719.37,424.50 C718.66,419.44 716.01,411.94 713.73,408.59 C713.31,407.97 712.55,406.73 712.04,405.84 C711.20,404.36 710.81,403.74 710.44,403.28 C710.37,403.19 709.75,402.66 709.06,402.10 C708.38,401.54 706.97,400.23 705.94,399.19 C703.57,396.80 701.38,395.23 698.06,393.54 C696.83,392.91 695.25,392.11 694.56,391.76 C692.48,390.69 691.24,390.65 689.64,391.59 C688.81,392.09 686.92,393.95 685.73,395.44 C684.94,396.44 684.00,397.33 682.71,398.30 C681.87,398.93 677.66,403.03 676.14,404.70 C675.29,405.62 674.82,406.60 674.93,407.18 C675.10,408.11 675.73,408.53 677.77,409.10 C681.41,410.12 684.59,411.90 687.73,414.67 C688.71,415.54 689.77,416.46 690.08,416.71 C691.52,417.89 693.70,421.21 694.36,423.25 C694.92,424.99 695.65,429.10 695.65,430.56 C695.65,432.02 695.10,436.00 694.63,437.87 C693.90,440.84 691.70,445.28 690.21,446.86 C689.72,447.37 687.39,449.41 686.21,450.36 C685.00,451.33 682.79,452.20 679.20,453.12 C675.73,454.02 674.83,454.13 670.77,454.12 C665.82,454.12 664.99,454.01 661.94,452.90 C656.41,450.90 653.78,449.44 650.62,446.61 C648.78,444.97 648.27,444.69 647.22,444.79 C646.21,444.88 645.40,445.39 643.83,446.95 C643.14,447.64 641.97,448.70 641.25,449.32 C640.53,449.93 638.92,451.41 637.69,452.61 C636.45,453.81 634.93,455.24 634.31,455.78 C632.22,457.63 631.75,458.29 631.75,459.42 C631.75,460.37 632.38,461.20 634.06,462.50 C634.41,462.76 635.28,463.49 635.99,464.12 C637.60,465.54 638.36,466.08 640.44,467.28 C642.63,468.55 645.13,469.79 646.87,470.47 C647.66,470.78 648.79,471.26 649.38,471.53 C652.60,473.04 654.05,473.52 658.19,474.45 C659.84,474.81 661.78,475.26 662.50,475.43 C664.99,476.03 668.25,476.43 671.94,476.61 C672.14,476.61 673.55,476.57 675.06,476.50 Z M656.64,397.10 C657.31,396.87 658.29,396.20 659.21,395.34 C659.68,394.89 660.48,394.16 661.00,393.71 C661.52,393.26 662.73,392.04 663.69,391.00 C664.65,389.96 666.31,388.36 667.38,387.44 C669.65,385.49 670.17,384.95 670.57,384.08 C671.27,382.58 670.81,381.46 668.76,379.74 C668.33,379.37 667.60,378.62 667.16,378.07 C666.71,377.51 666.03,376.73 665.64,376.31 C664.05,374.64 663.54,373.73 662.50,370.75 C661.52,367.95 661.26,366.74 661.17,364.56 C661.05,361.70 661.42,358.83 662.19,356.62 C662.37,356.11 662.71,355.01 662.96,354.19 C663.65,351.81 664.34,350.61 666.38,348.17 C668.26,345.92 669.49,345.01 673.39,343.00 C677.87,340.70 679.63,340.31 685.62,340.31 C691.92,340.31 693.91,340.66 697.33,342.34 C701.42,344.35 702.16,344.35 704.52,342.30 C705.45,341.49 709.59,337.64 711.87,335.45 C712.87,334.50 714.22,333.28 714.88,332.75 C717.36,330.72 717.88,329.81 717.31,328.46 C716.93,327.54 716.47,327.22 712.56,325.19 C711.67,324.72 710.49,324.08 709.94,323.75 C708.79,323.08 707.67,322.61 706.50,322.31 C706.05,322.20 704.63,321.80 703.34,321.43 C702.04,321.05 700.24,320.61 699.34,320.44 C698.43,320.27 696.79,319.96 695.69,319.75 C689.42,318.55 679.87,318.48 673.50,319.57 C670.31,320.12 669.86,320.22 667.00,321.00 C662.32,322.27 661.85,322.46 658.98,324.14 C657.58,324.97 656.10,325.82 655.69,326.04 C653.93,326.96 653.36,327.42 650.50,330.20 C646.91,333.69 645.45,335.50 643.79,338.50 C643.54,338.95 642.89,340.05 642.34,340.96 C641.36,342.59 639.76,346.21 639.31,347.84 C639.20,348.24 638.78,349.57 638.38,350.81 C636.70,355.96 636.22,365.07 637.32,370.56 C637.59,371.89 637.87,372.98 639.08,377.31 C639.49,378.82 639.74,379.32 641.41,382.15 C642.19,383.48 643.07,384.97 643.36,385.47 C643.87,386.35 645.79,388.99 646.38,389.62 C649.02,392.46 649.85,393.29 650.75,393.98 C651.33,394.43 652.29,395.25 652.88,395.81 C654.29,397.15 655.39,397.53 656.64,397.10 Z"/></g></symbol></svg>
+
+<header class="top band">
+  <div class="wrap">
+    <div class="logo"><svg role="img" aria-label="Five Rivers"><use href="#frLogo"/></svg><small>Gutscheine · Mitarbeiter</small></div>
+    <div class="who" id="who" hidden><span class="nm"><b id="whoName"></b></span><span class="role" id="whoRole"></span><button class="out" id="logout">Abmelden</button></div>
+  </div>
+</header>
+
+<main id="vLoad"><section class="band"><p class="muted" style="text-align:center">Wird geladen…</p></section></main>
+
+<main id="vLogin" hidden>
+  <section class="band">
+    <div class="login" id="pinBox">
+      <h1>Anmelden</h1>
+      <p class="muted" style="margin:0">Mit deinem PIN aus der Tisch‑App.</p>
+      <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
+      <div class="err" id="pinErr" hidden style="text-align:center"></div>
+      <div class="keypad" id="keypad"></div>
+      <button class="linkbtn" id="toOwner">Chef: mit Benutzername und Passwort anmelden</button>
+    </div>
+    <form class="login" id="ownerBox" hidden novalidate>
+      <h1>Chef‑Login</h1>
+      <div><label class="l" for="lmail">Benutzername oder E‑Mail</label><input id="lmail" autocomplete="username"></div>
+      <div><label class="l" for="lpw">Passwort</label><input id="lpw" type="password" autocomplete="current-password"></div>
+      <div class="err" id="lErr" hidden>Benutzername oder Passwort falsch.</div>
+      <button type="submit">Anmelden</button>
+      <button type="button" class="linkbtn" id="toPin">Zurück zum PIN</button>
+    </form>
+  </section>
+</main>
+
+<main id="vNo" hidden><section class="band"><div class="login"><h1>Kein Zugriff</h1><p class="muted">Dieses Konto gehört nicht zu Five Rivers.</p></div></section></main>
+
+<main id="vApp" hidden>
+  <section class="band"><div class="wrap">
+    <div class="tabs2" id="tabs2" hidden><button id="tbScan" aria-selected="true">Einlösen</button><button id="tbOver" aria-selected="false">Übersicht</button><button id="tbTeam" aria-selected="false">Mitarbeiter</button></div>
+
+    <div id="pScan" class="staff">
+      <div>
+        <h1>Gutschein prüfen</h1>
+        <p class="lead">QR‑Code mit der Handykamera scannen oder Code eingeben.</p>
+        <button type="button" class="qrbtn" id="qrBtn"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8V4h4M17 4h4v4M21 16v4h-4M7 20H3v-4"/><path d="M7 12h10"/></svg>QR‑Code scannen</button>
+        <div class="cam" id="cam" hidden><div id="reader"></div><p id="camTxt">Kamera auf den QR‑Code richten…</p><button type="button" class="del" id="camX">Abbrechen</button></div>
+        <p class="note" style="margin:14px 0 8px">oder Code von Hand eingeben</p>
+        <form id="check" class="scan"><input id="code" placeholder="FRV-XXXX-XXXX" autocapitalize="characters" autocomplete="off" aria-label="Gutscheincode"><button>Prüfen</button></form>
+      </div>
+      <div class="result" id="res" hidden></div>
+    </div>
+
+    <div id="pOver" hidden>
+      <h1 style="margin-bottom:20px">Übersicht</h1>
+      <div class="kpis" id="kpis"></div>
+      <div class="filt"><select id="fWho" aria-label="Mitarbeiter filtern"></select><input id="fCode" placeholder="Code suchen" aria-label="Code suchen"></div>
+      <div class="scroll"><table><thead><tr><th>Datum</th><th>Code</th><th>Vorgang</th><th>Wer</th><th class="n">Betrag</th><th class="n">Rest danach</th></tr></thead><tbody id="tLog"></tbody></table></div>
+    </div>
+
+    <div id="pTeam" hidden>
+      <h1 style="margin-bottom:8px">Mitarbeiter</h1>
+      <p class="muted" style="margin:0 0 16px">Mitarbeiter und PINs werden in der Tisch‑App verwaltet. Hier siehst du, wer wie oft eingelöst hat.</p>
+      <div class="scroll"><table><thead><tr><th>Name</th><th>Rolle</th><th class="n">Einlösungen</th><th class="n">Summe</th></tr></thead><tbody id="tTeam"></tbody></table></div>
+    </div>
+  </div></section>
+</main>
+
+<script src="../config.js"></script>
+<script src="../vendor/supabase.js"></script>
+<script src="../vendor/html5-qrcode.min.js"></script>
+<script>
+{
+const CFG=window.GS_CONFIG;
+const sb=window.supabase.createClient(CFG.url,CFG.anonKey,{auth:{storageKey:"fr-gutschein-auth"}});
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur=n=>Number(n).toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+const fmt=d=>{d=new Date(d);return d.toLocaleDateString('de-DE')+' '+d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})};
+const day=d=>new Date(d+'T00:00').toLocaleDateString('de-DE');
+const show=v=>['vLoad','vLogin','vNo','vApp'].forEach(k=>$(k).hidden=k!==v);
+let me=null;
+
+/* ---------- Anmeldung ---------- */
+let pin='';
+$('keypad').innerHTML=['1','2','3','4','5','6','7','8','9','','0','⌫'].map(k=>k?`<button type="button" data-k="${k}" aria-label="${k==='⌫'?'Löschen':k}">${k}</button>`:'<span></span>').join('');
+function dots(){[...$('dots').children].forEach((d,i)=>d.classList.toggle('on',i<pin.length))}
+$('keypad').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;
+  if(k==='⌫')pin=pin.slice(0,-1);else if(pin.length<4)pin+=k;
+  $('pinErr').hidden=true;dots();if(pin.length===4)pinLogin()});
+async function pinLogin(){
+  let res={};
+  try{const r=await fetch(CFG.url+"/functions/v1/gs-pin-login",{method:"POST",headers:{"content-type":"application/json",apikey:CFG.anonKey,Authorization:"Bearer "+CFG.anonKey},body:JSON.stringify({slug:CFG.slug,pin})});res=await r.json()}catch(e){res={result:"net"}}
+  if(res.result==="ok"){const {error}=await sb.auth.verifyOtp({token_hash:res.token_hash,type:"magiclink"});if(!error){pin='';dots();return afterLogin()}}
+  pin='';dots();$('pinErr').hidden=false;
+  $('pinErr').textContent=res.result==="locked"?"Zu viele Versuche. Bitte 15 Minuten warten.":res.result==="net"?"Keine Verbindung. Bitte erneut versuchen.":"PIN falsch.";
+}
+$('toOwner').addEventListener('click',()=>{$('pinBox').hidden=true;$('ownerBox').hidden=false;$('lmail').focus()});
+$('toPin').addEventListener('click',()=>{$('pinBox').hidden=false;$('ownerBox').hidden=true});
+$('ownerBox').addEventListener('submit',async e=>{e.preventDefault();
+  const u=$('lmail').value.trim();
+  const {error}=await sb.auth.signInWithPassword({email:u.includes('@')?u:u.toLowerCase()+'@tk.five-rivers.de',password:$('lpw').value});
+  if(error){$('lErr').hidden=false;return}
+  $('lErr').hidden=true;$('lpw').value='';afterLogin()});
+$('logout').addEventListener('click',async()=>{stopCam();await sb.auth.signOut();me=null;$('who').hidden=true;$('pinBox').hidden=false;$('ownerBox').hidden=true;show('vLogin')});
+
+async function afterLogin(){
+  const {data,error}=await sb.rpc('gs_me',{p_rid:CFG.rid});
+  if(error||!data){show('vLogin');return}
+  if(!data.access){show('vNo');$('who').hidden=false;$('whoName').textContent=data.name||'';$('whoRole').textContent='';return}
+  me=data;
+  $('who').hidden=false;$('whoName').textContent=me.name||'';$('whoRole').textContent=me.manage?'Chef':'Mitarbeiter';
+  $('tabs2').hidden=!me.manage;show('vApp');tab('Scan');
+  if(location.hash.length>1){const c=decodeURIComponent(location.hash.slice(1)).match(/FRV-[A-Z0-9]{4}-[A-Z0-9]{4}/i);if(c){$('code').value=c[0].toUpperCase();check()}}
+}
+function tab(t){['Scan','Over','Team'].forEach(k=>{$('p'+k).hidden=k!==t;$('tb'+k).setAttribute('aria-selected',k===t)});if(t!=='Scan')stopCam();if(t==='Over')over();if(t==='Team')teamView()}
+['Scan','Over','Team'].forEach(k=>$('tb'+k).addEventListener('click',()=>tab(k)));
+
+/* ---------- Prüfen und Einlösen ---------- */
+const ERR={balance:'Betrag ist höher als das Restguthaben.',amount:'Bitte gültigen Betrag eingeben.',expired:'Gutschein ist abgelaufen.',void:'Gutschein ist gesperrt.',notfound:'Code nicht gefunden.',forbidden:'Kein Zugriff auf diesen Gutschein.'};
+function render(v){
+  const r=$('res');r.hidden=false;
+  if(!v){r.innerHTML=`<div class="head bad"><span>Code nicht gefunden</span></div><div class="body"><span class="note">Bitte Schreibweise prüfen oder Gast nach der E‑Mail mit dem Gutschein fragen.</span></div>`;return}
+  const ok=v.status==='active'&&!v.expired&&Number(v.balance)>0;
+  const state=v.status!=='active'?'Gesperrt':v.expired?'Abgelaufen':Number(v.balance)>0?'Gültig':'Aufgebraucht';
+  r.innerHTML=`<div class="head${ok?'':' bad'}"><div><div style="font-size:14px;opacity:.9">Restguthaben · ${esc(v.code)}</div><div class="bal">${eur(v.balance)}</div></div><span>${state}</span></div>
+  <div class="body">
+    ${ok?`<form class="redeem" id="red"><input id="ramt" inputmode="decimal" placeholder="Betrag einlösen, z. B. 42,90" aria-label="Betrag einlösen" autocomplete="off"><button>Einlösen</button></form><div class="err" id="rErr" hidden></div>`:''}
+    <ul class="log"><li><span>Verkauft ${esc(fmt(v.created_at))}</span><span>${eur(v.value)}</span></li>${(v.history||[]).map(x=>`<li><span>Eingelöst ${esc(fmt(x.at))} · ${esc(x.by||'?')}</span><span>-${eur(x.amount)}</span></li>`).join('')}</ul>
+    <span class="note">Gültig bis ${esc(day(v.valid_until))} · keine Barauszahlung</span>
+    ${me&&me.manage&&v.status==='active'?`<button type="button" class="del" id="voidBtn">Gutschein sperren (z. B. nach Widerruf)</button>`:''}
+  </div>`;
+  const vb=$('voidBtn');let armed=false;
+  if(vb)vb.addEventListener('click',async()=>{
+    if(!armed){armed=true;vb.textContent='Wirklich sperren? Noch einmal tippen.';return}
+    vb.disabled=true;const {data,error}=await sb.rpc('gs_void',{p_code:v.code});
+    if(error){vb.disabled=false;armed=false;vb.textContent=ERR[error.message]||'Fehler. Bitte erneut versuchen.';return}
+    render(data)});
+  if(ok)$('red').addEventListener('submit',async e=>{e.preventDefault();
+    const raw=$('ramt').value.trim().replace(/\./g,'').replace(',','.');const n=Math.round(parseFloat(raw)*100)/100;
+    const btn=e.target.querySelector('button');
+    if(!(n>0)){$('rErr').hidden=false;$('rErr').textContent=ERR.amount;return}
+    if(n>Number(v.balance)){$('rErr').hidden=false;$('rErr').textContent=ERR.balance;return}
+    btn.disabled=true;btn.textContent='…';
+    const {data,error}=await sb.rpc('gs_redeem',{p_code:v.code,p_amount:n});
+    if(error){btn.disabled=false;btn.textContent='Einlösen';$('rErr').hidden=false;$('rErr').textContent=ERR[error.message]||'Fehler. Bitte erneut versuchen.';return}
+    render(data);
+    const s=document.createElement('p');s.className='note';s.style.cssText='color:var(--green);font-weight:600;margin:0';s.textContent=`${eur(n)} eingelöst.`;$('res').querySelector('.body').prepend(s);
+  });
+}
+async function check(){
+  const c=$('code').value.trim().toUpperCase();if(!c)return;
+  const {data,error}=await sb.rpc('gs_lookup',{p_code:c});
+  if(error){$('res').hidden=false;$('res').innerHTML=`<div class="head bad"><span>${esc(ERR[error.message]||'Fehler beim Laden')}</span></div>`;return}
+  render(data);
+}
+$('check').addEventListener('submit',e=>{e.preventDefault();check()});
+
+/* ---------- Kamera ---------- */
+let qr=null;
+async function stopCam(){if(qr){try{await qr.stop()}catch(e){}try{qr.clear()}catch(e){}qr=null}$('cam').hidden=true}
+$('qrBtn').addEventListener('click',async()=>{
+  if(qr)return;$('cam').hidden=false;$('camTxt').textContent='Kamera auf den QR‑Code richten…';
+  try{qr=new Html5Qrcode('reader');
+    await qr.start({facingMode:'environment'},{fps:10,qrbox:{width:220,height:220}},async txt=>{
+      const m=String(txt).toUpperCase().match(/FRV-[A-Z0-9]{4}-[A-Z0-9]{4}/);
+      if(!m){$('camTxt').textContent='Kein Five‑Rivers‑Gutschein erkannt.';return}
+      $('code').value=m[0];await stopCam();check()});
+  }catch(e){qr=null;$('camTxt').textContent='Kamera nicht verfügbar. Bitte Zugriff erlauben oder Code eingeben.'}
+});
+$('camX').addEventListener('click',stopCam);
+
+/* ---------- Übersicht (Chef) ---------- */
+let V=[],R=[];
+async function load(){
+  const [a,b]=await Promise.all([
+    sb.from('gs_vouchers').select('id,code,value,created_at,source,status,buyer_name').eq('restaurant_id',CFG.rid).order('created_at',{ascending:false}).limit(2000),
+    sb.from('gs_redemptions').select('voucher_id,amount,by_name,created_at').eq('restaurant_id',CFG.rid).order('created_at',{ascending:true}).limit(5000)]);
+  V=a.data||[];R=b.data||[];
+}
+async function over(){
+  $('tLog').innerHTML='<tr><td colspan="6" class="muted">Wird geladen…</td></tr>';
+  await load();
+  const real=V.filter(v=>v.source!=='test'&&v.status==='active');
+  const sold=real.reduce((s,v)=>s+Number(v.value),0);
+  const ids=new Set(real.map(v=>v.id));
+  const red=R.filter(x=>ids.has(x.voucher_id)).reduce((s,x)=>s+Number(x.amount),0);
+  $('kpis').innerHTML=[['Verkauft',eur(sold)],['Eingelöst',eur(red)],['Offenes Guthaben',eur(sold-red)],['Gutscheine',real.length]].map(k=>`<div class="kpi"><span>${k[0]}</span><b>${k[1]}</b></div>`).join('');
+  const names=[...new Set(R.map(x=>x.by_name).filter(Boolean))].sort();
+  const cur=$('fWho').value;
+  $('fWho').innerHTML='<option value="">Alle</option>'+names.map(n=>`<option${n===cur?' selected':''}>${esc(n)}</option>`).join('');
+  const byId=Object.fromEntries(V.map(v=>[v.id,v]));
+  const q=$('fCode').value.trim().toUpperCase();
+  const rows=[...V.map(v=>({at:v.created_at,v,kind:v.source==='test'?'Test':'Verkauft',by:v.source==='online'?'Online':v.source==='test'?'Test':'Manuell',amt:+v.value})),
+              ...R.map(x=>({at:x.created_at,v:byId[x.voucher_id],kind:'Eingelöst',by:x.by_name||'?',amt:+x.amount}))]
+    .filter(r=>r.v&&(!$('fWho').value||r.by===$('fWho').value)&&(!q||r.v.code.includes(q))).sort((a,b)=>new Date(b.at)-new Date(a.at));
+  $('tLog').innerHTML=rows.map(r=>{
+    const rest=+r.v.value-R.filter(x=>x.voucher_id===r.v.id&&new Date(x.created_at)<=new Date(r.at)).reduce((s,x)=>s+Number(x.amount),0);
+    return `<tr><td>${esc(fmt(r.at))}</td><td>${esc(r.v.code)}</td><td>${r.kind}</td><td>${esc(r.by)}</td><td class="n">${r.kind==='Eingelöst'?'-':'+'}${eur(r.amt)}</td><td class="n">${eur(rest)}</td></tr>`}).join('')||'<tr><td colspan="6" class="muted">Noch keine Einträge.</td></tr>';
+}
+$('fWho').addEventListener('change',over);$('fCode').addEventListener('input',()=>{clearTimeout(window._t);window._t=setTimeout(over,250)});
+
+/* ---------- Mitarbeiter (Chef) ---------- */
+async function teamView(){
+  $('tTeam').innerHTML='<tr><td colspan="4" class="muted">Wird geladen…</td></tr>';
+  const [{data:staff}]=await Promise.all([sb.from('nh_bk_staff').select('name,role,active').eq('restaurant_id',CFG.rid).eq('active',true).order('name'),load()]);
+  const list=staff||[];
+  $('tTeam').innerHTML=list.map(t=>{const mine=R.filter(x=>x.by_name===t.name);
+    return `<tr><td>${esc(t.name)}</td><td>${t.role==='owner'?'Chef':'Mitarbeiter'}</td><td class="n">${mine.length}</td><td class="n">${eur(mine.reduce((s,x)=>s+Number(x.amount),0))}</td></tr>`}).join('')||'<tr><td colspan="4" class="muted">Keine Mitarbeiter gefunden.</td></tr>';
+}
+
+/* ---------- Start ---------- */
+(async()=>{const {data}=await sb.auth.getSession();if(data.session)afterLogin();else show('vLogin')})();
+}
+</script>
+</body>
+</html>
