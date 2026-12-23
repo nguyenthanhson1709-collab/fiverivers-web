@@ -7,12 +7,13 @@
 ## Ablauf
 1. `gs-checkout` legt die Bestellung an und öffnet Stripe Checkout.
 2. `gs-stripe-webhook` erzeugt nach der Zahlung Codes (FRV-XXXX-XXXX) und PDF und sendet sie über Brevo.
+   Der Käufer bekommt dazu einen Kaufbeleg (`beleg.ts`), bewusst ohne MwSt.: Mehrzweck-Gutschein, die Steuer entsteht beim Einlösen.
 3. `/danke/` fragt `gs-order-status` ab.
 4. Mitarbeiter scannen und lösen ein (`gs_lookup`, `gs_redeem`).
 5. `gs-widerruf` nimmt Widerrufe an (§ 356a BGB) und bestätigt den Eingang per E-Mail.
 
 ## Verkauf starten
-1. `001_gs.sql` im Supabase-Projekt ausführen.
+1. `001_gs.sql` und `002_gs_beleg.sql` im Supabase-Projekt ausführen.
 2. (Am 23.12.2026 erledigt, ebenso Schritt 1. Die Functions laden ihren Code von einem festen Commit dieses Repos.) Alle Functions in `functions/` mit **verify_jwt = false** deployen (der öffentliche Schlüssel `sb_publishable_…` ist kein JWT).
 3. Secrets setzen: `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` (Stripe-Konto von Five Rivers). `BREVO_API_KEY` und `MAIL_FROM` nutzt schon die Tisch-App. Optional: `GS_MAIL_FROM`, `GS_OWNER_COPY`.
 4. In Stripe einen Webhook auf `https://pmidqikpxbrkechtjjgr.supabase.co/functions/v1/gs-stripe-webhook` anlegen, Events: `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`, `checkout.session.expired`.
