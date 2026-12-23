@@ -1,0 +1,46 @@
+<section class="box" id="widerrufen">
+<h2 style="margin-top:4px">Vertrag widerrufen</h2>
+<div id="wAsk">
+<p>Hier können Sie den Kauf eines Gutscheins online widerrufen. Eine Begründung ist nicht nötig.</p>
+<form id="wForm" novalidate>
+<label for="wName">Ihr Name</label><input id="wName" autocomplete="name" maxlength="80">
+<label for="wRef">Gutscheincode oder Bestellnummer</label><input id="wRef" placeholder="FRV-XXXX-XXXX" maxlength="80" autocomplete="off">
+<label for="wMail">E‑Mail für die Eingangsbestätigung</label><input id="wMail" type="email" autocomplete="email" maxlength="120">
+<p class="err" id="wErr" role="alert" hidden></p>
+<button class="go">Vertrag widerrufen</button>
+</form>
+</div>
+<div id="wCheck" hidden>
+<p>Bitte prüfen Sie Ihre Angaben:</p>
+<p id="wSum"></p>
+<p>Hiermit widerrufe ich den Vertrag über den Kauf dieses Gutscheins.</p>
+<p class="err" id="wErr2" role="alert" hidden></p>
+<button class="go" id="wGo" type="button">Widerruf bestätigen</button><button class="back" id="wBack" type="button">Zurück</button>
+</div>
+<div id="wDone" role="status" hidden></div>
+<script src="../config.js"></script>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),C=window.GS_CONFIG;let d=null;
+const MAIL='info@five-rivers.de';
+const err=(id,t)=>{$(id).textContent=t;$(id).hidden=!t};
+const line=(k,v)=>{const s=document.createElement('span');s.textContent=k+': '+v;return s};
+$('wForm').addEventListener('submit',e=>{e.preventDefault();
+  d={name:$('wName').value.trim(),reference:$('wRef').value.trim(),email:$('wMail').value.trim()};
+  if(!d.name)return err('wErr','Bitte geben Sie Ihren Namen an.');
+  if(!d.reference)return err('wErr','Bitte geben Sie den Gutscheincode oder die Bestellnummer an.');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email))return err('wErr','Bitte geben Sie eine gültige E‑Mail an.');
+  err('wErr','');$('wSum').replaceChildren(line('Name',d.name),document.createElement('br'),line('Gutschein oder Bestellung',d.reference),document.createElement('br'),line('E‑Mail',d.email));
+  $('wAsk').hidden=true;$('wCheck').hidden=false;$('wGo').focus()});
+$('wBack').addEventListener('click',()=>{err('wErr2','');$('wCheck').hidden=true;$('wAsk').hidden=false});
+$('wGo').addEventListener('click',async()=>{const b=$('wGo');b.disabled=true;err('wErr2','');
+  try{
+    const r=await fetch(C.url+'/functions/v1/gs-widerruf',{method:'POST',headers:{'content-type':'application/json',apikey:C.anonKey},body:JSON.stringify(d)});
+    const j=await r.json();if(!r.ok||!j.ok)throw 0;
+    const p=document.createElement('p');p.textContent='Ihr Widerruf ist am '+j.at+' bei uns eingegangen. '+(j.mailed?'Die Eingangsbestätigung haben wir an '+d.email+' gesendet.':'Die Eingangsbestätigung senden wir Ihnen in Kürze per E‑Mail.');
+    $('wDone').replaceChildren(p);$('wCheck').hidden=true;$('wDone').hidden=false;
+  }catch{b.disabled=false;err('wErr2','Das hat leider nicht geklappt. Bitte versuchen Sie es erneut oder schreiben Sie eine kurze E‑Mail an '+MAIL+'.')}
+});
+})();
+</script>
+</section>
