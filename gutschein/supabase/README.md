@@ -1,6 +1,6 @@
 # Gutschein-Shop Five Rivers
 
-- Shop: https://five-rivers.de/gutschein/ (Vorschau, solange `live: false` in `config.js`)
+- Shop: https://five-rivers.de/gutschein/ (`live: false` in `config.js` schaltet zurück auf Vorschau)
 - Mitarbeiter: https://five-rivers.de/gutschein/mitarbeiter/ (PIN aus der Tisch-App; Chef mit App-Login sieht die Übersicht und kann Gutscheine sperren)
 - Vorlage: Repo `vietbowlmitte-gutschein`. Daten liegen getrennt im Supabase-Projekt von Five Rivers (`pmidqikpxbrkechtjjgr`).
 
